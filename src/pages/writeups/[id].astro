@@ -15,7 +15,7 @@ const { Content } = await render(entry);
 const repoLabel = entry.data.repo?.replace(/^https?:\/\/(www\.)?/, "");
 ---
 
-<Base title={`${entry.data.title} · ${site.name}`} description={entry.data.summary} path={`/writeups/${entry.id}/`} type="article">
+<Base title={`${entry.data.title} · ${site.name}`} description={entry.data.summary} path={`/writeups/${entry.id}/`} type="article" image={`/og/writeups/${entry.id}.png`} imageAlt={entry.data.title}>
   <a class="skip-link" href="#content">Skip to content</a>
   <PageBar path={`~/writeups/${entry.id}`} />
   <main id="content" class="wrap">

@@ -10,13 +10,16 @@ interface Props {
   type?: "website" | "article";
   /** Keep this page out of search results (e.g. the 404 page). */
   noindex?: boolean;
+  /** Share image path under public/, e.g. "/og/uses.png". Defaults to the homepage card. */
+  image?: string;
+  imageAlt?: string;
 }
 
-const { title = site.title, description = site.description, path = "/", type = "website", noindex = false } = Astro.props;
+const { title = site.title, description = site.description, path = "/", type = "website", noindex = false, image = "/og.png", imageAlt = `${site.name}: ${site.bio}` } = Astro.props;
 
 const base = site.url ? site.url.replace(/\/$/, "") : "";
 const canonical = base ? `${base}${path}` : undefined;
-const ogImage = `${base}/og.png`;
+const ogImage = `${base}${image}`;
 ---
 
 <!doctype html>
@@ -41,7 +44,8 @@ const ogImage = `${base}/og.png`;
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${site.name}: ${site.bio}`} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:image" content={ogImage} />
     {canonical && <meta property="og:url" content={canonical} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content={`@${site.handle}`} />

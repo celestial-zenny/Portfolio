@@ -65,6 +65,12 @@ This crops it from the mid-chest up, strips all metadata and writes
 npm run build && npm run og && npm run build
 ```
 
+Each write-up and subpage has its own card in `public/og/`. After adding or renaming a write-up:
+
+```bash
+npm run cards
+```
+
 ## Terminal
 
 The hero accepts `help`, `whoami`, `projects`, `labs`, `stack`, `now`, `contact`,
