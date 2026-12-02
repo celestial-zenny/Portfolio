@@ -32,6 +32,7 @@ const ogImage = `${base}/og.png`;
     {noindex && <meta name="robots" content="noindex" />}
     {!noindex && canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title={`Write-ups · ${site.name}`} href="/writeups/rss.xml" />
 
     <meta property="og:type" content={type} />

@@ -35,6 +35,11 @@ export interface SocialLink {
   url: string;
 }
 
+export interface UsesGroup {
+  group: string;
+  items: { name: string; note: string }[];
+}
+
 export interface Solver {
   handle: string;
   /** ISO date they solved it, e.g. "2026-12-03". */
@@ -164,6 +169,54 @@ export const site = {
     { label: "Medium", handle: "@celestialzenny", url: "https://medium.com/@celestialzenny" },
     { label: "X", handle: "@celestialzenny", url: "https://x.com/celestialzenny" },
   ] satisfies SocialLink[] as SocialLink[],
+
+  // The /uses page. Only list things you actually use.
+  uses: [
+    {
+      group: "system",
+      items: [
+        { name: "Parrot Security OS", note: "Daily driver for labs and everything else." },
+        { name: "Chromium", note: "Browser, with dev tools open more often than not." },
+      ],
+    },
+    {
+      group: "security",
+      items: [
+        { name: "Wazuh", note: "SIEM for my detection labs, plus custom decoders." },
+        { name: "Cowrie", note: "SSH honeypot I attack myself to generate real alerts." },
+        { name: "Wireshark", note: "Packet captures and traffic analysis." },
+        { name: "Nmap", note: "First look at any host." },
+        { name: "Gobuster", note: "Directory and DNS brute forcing." },
+        { name: "Burp Suite", note: "Intercepting and replaying web traffic." },
+        { name: "Metasploit", note: "Exploitation practice in lab boxes." },
+      ],
+    },
+    {
+      group: "build",
+      items: [
+        { name: "Python + FastAPI", note: "Karnak and Zentry." },
+        { name: "TypeScript + Next.js", note: "Product work like LodgeLock." },
+        { name: "Supabase", note: "Auth and Postgres without running a server." },
+        { name: "Rust + Anchor", note: "Solana programs, like CertChain." },
+      ],
+    },
+    {
+      group: "ship",
+      items: [
+        { name: "GitHub", note: "Code, issues, and CI." },
+        { name: "Vercel", note: "Hosts this site and most of my front ends." },
+      ],
+    },
+    {
+      group: "this site",
+      items: [
+        { name: "Astro", note: "Static output, no client framework." },
+        { name: "Tailwind CSS", note: "Tokens and utilities." },
+        { name: "GSAP", note: "The one boot animation in the hero." },
+        { name: "VT323, IBM Plex Mono and Sans", note: "Self-hosted, no font CDN." },
+      ],
+    },
+  ] satisfies UsesGroup[] as UsesGroup[],
 
   // People who solved the terminal CTF, newest first. Add them by hand after they email the flag.
   // `link` is optional and should be a profile they asked you to use.

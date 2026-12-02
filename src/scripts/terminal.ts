@@ -20,6 +20,7 @@ const COMMANDS: Record<string, string> = {
   now: "what I'm doing now",
   contact: "how to reach me",
   writeups: "how I built things",
+  uses: "my setup",
   "man kelechi": "the manual",
   neofetch: "system info",
   history: "what's been typed here",
@@ -30,7 +31,7 @@ const COMMANDS: Record<string, string> = {
 
 const COMMAND_NAMES = [
   "help", "whoami", "projects", "ls", "labs", "stack", "now", "contact",
-  "writeups", "cat", "open", "clear", "sudo", "ctf", "submit",
+  "writeups", "uses", "cat", "open", "clear", "sudo", "ctf", "submit",
   "man", "neofetch", "history", "curl", "wget", "exit", "rm",
 ];
 
@@ -203,6 +204,11 @@ export function initTerminal() {
         break;
       }
 
+      case "uses":
+        print(["opening /uses/ ..."]);
+        window.location.assign("/uses/");
+        break;
+
       case "writeups":
         print(["opening /writeups/ ..."]);
         window.location.assign("/writeups/");
@@ -323,7 +329,7 @@ export function initTerminal() {
           ...site.now.slice(0, 3).map((r) => `${i}${r.role}, ${r.org}`),
           "",
           h("SEE ALSO"),
-          `${i}projects(1), labs(1), writeups(1), contact(1)`,
+          `${i}projects(1), labs(1), writeups(1), uses(1), contact(1)`,
           "",
           h("BUGS"),
           `${i}Will ask why your login endpoint returns 200 on a wrong password.`,

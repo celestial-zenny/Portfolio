@@ -1,0 +1,86 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageBar from "@/components/PageBar.astro";
+import Footer from "@/components/Footer.astro";
+import { site } from "@/data/site";
+---
+
+<Base
+  title={`Uses · ${site.name}`}
+  description="The OS, security tools, languages and services I use day to day."
+  path="/uses/"
+>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <PageBar path="~/uses" />
+  <main id="content" class="wrap page">
+    <h1 class="section-head"><span class="path" aria-hidden="true">~/</span>uses</h1>
+    <p class="lede">The OS, tools and services I use day to day.</p>
+
+    {
+      site.uses.map((g) => (
+        <section class="group" aria-labelledby={`g-${g.group.replace(/\W+/g, "-")}`}>
+          <h2 class="mono" id={`g-${g.group.replace(/\W+/g, "-")}`}>
+            <span aria-hidden="true">## </span>
+            {g.group}
+          </h2>
+          <dl>
+            {g.items.map((it) => (
+              <div class="row">
+                <dt>{it.name}</dt>
+                <dd>{it.note}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))
+    }
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .page {
+    padding-block: clamp(3.5rem, 9vw, 6.5rem);
+  }
+  .lede {
+    max-width: 60ch;
+    margin: -1rem 0 clamp(2rem, 5vw, 3rem);
+    color: var(--color-dim);
+  }
+  .group + .group {
+    margin-top: clamp(2.25rem, 5vw, 3rem);
+  }
+  h2 {
+    margin: 0 0 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-amber);
+  }
+  dl {
+    margin: 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+    gap: 0.25rem 2rem;
+    align-items: baseline;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  dt {
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    color: var(--color-text);
+  }
+  dd {
+    margin: 0;
+    max-width: 60ch;
+    color: var(--color-dim);
+  }
+  @media (max-width: 47.99rem) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

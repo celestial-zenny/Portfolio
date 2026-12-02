@@ -5,6 +5,14 @@ import { site } from "@/data/site";
 <footer class="footer mono">
   <div class="wrap row">
     <p class="name">{site.name}</p>
+    <nav aria-label="More pages">
+      <ul role="list" class="links">
+        <li><a href="/writeups/">writeups</a></li>
+        <li><a href="/uses/">uses</a></li>
+        <li><a href="/hall-of-fame/">hall-of-fame</a></li>
+        <li><a href="/writeups/rss.xml">rss</a></li>
+      </ul>
+    </nav>
     <p class="note">{site.footerNote}</p>
   </div>
 </footer>
@@ -26,6 +34,25 @@ import { site } from "@/data/site";
   }
   .name {
     color: var(--color-text);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-block: -0.75rem;
+    color: var(--color-cyan);
+    text-decoration-color: rgb(111 211 200 / 0.4);
+  }
+  .links a:hover {
+    color: var(--color-amber);
   }
   .note {
     color: var(--color-dim);

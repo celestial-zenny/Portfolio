@@ -17,6 +17,11 @@ Code blocks are not syntax-highlighted on purpose: highlighters add inline style
 
 The feed at `/writeups/rss.xml` is built from the same files.
 
+## Uses and sitemap
+
+`/uses/` is built from `uses` in `site.ts`. The sitemap (`/sitemap-index.xml`) is generated on
+every build from `site` in `astro.config.mjs`; update that and `robots.txt` if the domain changes.
+
 ## Hall of fame
 
 People who solve the terminal CTF email the flag. Add them to `hallOfFame` in `site.ts`
