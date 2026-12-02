@@ -69,7 +69,7 @@ export const site = {
       summary: "Codebase security scanner from my CodeRecon platform.",
       stack: ["Python"],
       status: "open source · Apache 2.0",
-      source: "https://github.com/celestial-zenny/karnak",
+      source: "https://github.com/celestial-zenny/Karnak",
     },
     {
       name: "lodgelock",
@@ -102,17 +102,14 @@ export const site = {
       stack: ["Web"], // TODO: confirm stack
       status: "live",
       visit: "https://ajebo-fitness.vercel.app",
-      // TODO: this repo returned 404 (private or renamed); make it public or update the link.
-      source: "https://github.com/celestial-zenny/Ajebo-fitness",
     },
     {
       name: "fba-website",
       type: "app",
       summary: "Website for the FUTO Bar Association.",
       stack: ["HTML", "CSS"], // TODO: confirm stack
-      status: "client work", // TODO: confirm status
-      // TODO: add the live URL, and the source if it should be public
-      // (github.com/celestial-zenny/futo-bar-association-1 is public).
+      status: "live",
+      visit: "https://futo-bar-association.vercel.app",
     },
   ] satisfies Project[] as Project[],
 
@@ -144,9 +141,7 @@ export const site = {
   email: "kelechiazubuike2008@gmail.com",
   links: [
     { label: "GitHub", handle: "celestial-zenny", url: "https://github.com/celestial-zenny" },
-    // TODO: confirm the Substack URL
-    { label: "Substack", handle: "celestialzenny", url: "https://celestialzenny.substack.com" },
-    // TODO: confirm the Medium URL
+    { label: "Substack", handle: "@reaperofdummies", url: "https://substack.com/@reaperofdummies" },
     { label: "Medium", handle: "@celestialzenny", url: "https://medium.com/@celestialzenny" },
     { label: "X", handle: "@celestialzenny", url: "https://x.com/celestialzenny" },
   ] satisfies SocialLink[] as SocialLink[],
