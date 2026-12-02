@@ -96,7 +96,7 @@ export const site = {
       type: "sec",
       summary: "Maps who can freeze, seize, mint or block sells behind a Solana token.",
       stack: ["Python", "FastAPI", "Helius RPC"],
-      status: "in development", // TODO: confirm status
+      status: "in development",
       source: "https://github.com/celestial-zenny/Zentry",
       writeup: "zentry",
     },
@@ -104,7 +104,7 @@ export const site = {
       name: "ajebo-fitness",
       type: "app",
       summary: "Fitness web app.",
-      stack: ["Web"], // TODO: confirm stack
+      stack: ["Next.js"],
       status: "live",
       visit: "https://ajebo-fitness.vercel.app",
     },
@@ -112,8 +112,9 @@ export const site = {
       name: "fba-website",
       type: "app",
       summary: "Website for the FUTO Bar Association.",
-      stack: ["HTML", "CSS"], // TODO: confirm stack
+      stack: ["HTML", "CSS", "JavaScript"],
       status: "live",
+      source: "https://github.com/celestial-zenny/futo-bar-association-1",
       visit: "https://futo-bar-association.vercel.app",
     },
   ] satisfies Project[] as Project[],
