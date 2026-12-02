@@ -18,7 +18,7 @@ Code blocks are not syntax-highlighted on purpose: highlighters add inline style
 ## Security contact
 
 `public/.well-known/security.txt` follows RFC 9116. Update its `Expires` date before
-2027-12-01, and add a `Canonical:` line once the domain is final.
+2027-12-01. If the domain changes, update its `Canonical:` line and `url` in `site.ts`.
 
 ## Development
 

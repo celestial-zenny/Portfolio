@@ -36,9 +36,8 @@ export interface SocialLink {
 }
 
 export const site = {
-  // TODO: set this to the final domain once it is live (used for canonical
-  // and Open Graph URLs). Leave empty to emit relative URLs.
-  url: "",
+  // Live domain, used for canonical and Open Graph URLs. Empty emits relative URLs.
+  url: "https://zennychukwu.vercel.app",
 
   name: "Ekuma Kelechi Azubuike",
   displayName: "Kelechi Azubuike",
