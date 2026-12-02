@@ -13,7 +13,9 @@ const writeupsLabel = site.labsWriteups.replace(/^https?:\/\//, "");
       {
         site.labs.map((lab) => (
           <li class="lab">
-            <h3>{lab.title}</h3>
+            <h3>
+              {lab.writeup ? <a href={`/writeups/${lab.writeup}/`}>{lab.title}</a> : lab.title}
+            </h3>
             <p>{lab.detail}</p>
           </li>
         ))
@@ -21,7 +23,7 @@ const writeupsLabel = site.labsWriteups.replace(/^https?:\/\//, "");
     </ul>
 
     <p class="writeups mono">
-      <span class="label">write-ups</span>
+      <span class="label">lab files</span>
       <a href={site.labsWriteups} rel="noopener noreferrer" target="_blank">
         {writeupsLabel}<span class="sr-only"> (opens in a new tab)</span>
       </a>
@@ -53,6 +55,14 @@ const writeupsLabel = site.labsWriteups.replace(/^https?:\/\//, "");
     font-size: 1rem;
     font-weight: 500;
     color: var(--color-amber);
+  }
+
+  .lab h3 a {
+    color: inherit;
+    text-decoration-color: rgb(255 181 71 / 0.4);
+  }
+  .lab h3 a:hover {
+    text-decoration-color: currentColor;
   }
 
   .lab p {

@@ -30,6 +30,11 @@ import { site } from "@/data/site";
                 {p.status}
               </p>
               <p class="links">
+                {p.writeup && (
+                  <a href={`/writeups/${p.writeup}/`}>
+                    write-up<span class="sr-only"> on {p.name}</span>
+                  </a>
+                )}
                 {p.source && (
                   <a href={p.source} rel="noopener noreferrer" target="_blank">
                     source<span class="sr-only"> code for {p.name} (opens in a new tab)</span>
@@ -59,7 +64,7 @@ import { site } from "@/data/site";
   .ls-head,
   .row {
     display: grid;
-    grid-template-columns: 6.5ch 15ch minmax(0, 1fr) 13rem 10.5rem 7rem;
+    grid-template-columns: 3.5rem 8.25rem minmax(0, 1fr) 12rem 10rem 9.5rem;
     column-gap: 1.5rem;
     align-items: baseline;
   }
@@ -159,7 +164,7 @@ import { site } from "@/data/site";
   @media (max-width: 68rem) {
     .ls-head,
     .row {
-      grid-template-columns: 6.5ch 13ch minmax(0, 1fr) 11rem;
+      grid-template-columns: 3.5rem 7.5rem minmax(0, 1fr) 11rem;
     }
     .row {
       grid-template-areas:

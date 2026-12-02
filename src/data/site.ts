@@ -12,11 +12,15 @@ export interface Project {
   status: string;
   source?: string;
   visit?: string;
+  /** id of a write-up in src/content/writeups */
+  writeup?: string;
 }
 
 export interface Lab {
   title: string;
   detail: string;
+  /** id of a write-up in src/content/writeups */
+  writeup?: string;
 }
 
 export interface Role {
@@ -68,8 +72,9 @@ export const site = {
       type: "sec",
       summary: "Codebase security scanner from my CodeRecon platform.",
       stack: ["Python"],
-      status: "open source · Apache 2.0",
+      status: "alpha · Fair Source",
       source: "https://github.com/celestial-zenny/Karnak",
+      writeup: "karnak",
     },
     {
       name: "lodgelock",
@@ -94,6 +99,7 @@ export const site = {
       stack: ["Python", "FastAPI", "Helius RPC"],
       status: "in development", // TODO: confirm status
       source: "https://github.com/celestial-zenny/Zentry",
+      writeup: "zentry",
     },
     {
       name: "ajebo-fitness",
@@ -116,7 +122,13 @@ export const site = {
   labs: [
     {
       title: "SIEM detection lab",
-      detail: "Wazuh fed by a Cowrie SSH honeypot, with custom decoders and rules for the attacks it catches.",
+      detail: "Wazuh fed by a Cowrie SSH honeypot, with nine custom rules that follow an attack from brute force to payload execution.",
+      writeup: "siem-honeypot",
+    },
+    {
+      title: "Custom Wazuh decoders",
+      detail: "Decoders and rules for three log formats Wazuh had never seen, each proven with wazuh-logtest.",
+      writeup: "wazuh-decoders",
     },
     {
       title: "Network traffic analysis",

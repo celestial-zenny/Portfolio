@@ -2,8 +2,18 @@
 import "@/styles/global.css";
 import { site } from "@/data/site";
 
+interface Props {
+  title?: string;
+  description?: string;
+  /** Path of this page, e.g. "/writeups/karnak/". */
+  path?: string;
+  type?: "website" | "article";
+}
+
+const { title = site.title, description = site.description, path = "/", type = "website" } = Astro.props;
+
 const base = site.url ? site.url.replace(/\/$/, "") : "";
-const canonical = base ? `${base}/` : undefined;
+const canonical = base ? `${base}${path}` : undefined;
 const ogImage = `${base}/og.png`;
 ---
 
@@ -12,17 +22,17 @@ const ogImage = `${base}/og.png`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{site.title}</title>
-    <meta name="description" content={site.description} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <meta name="author" content={site.name} />
     <meta name="theme-color" content="#0b1517" />
     <meta name="color-scheme" content="dark" />
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={site.title} />
-    <meta property="og:description" content={site.description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />

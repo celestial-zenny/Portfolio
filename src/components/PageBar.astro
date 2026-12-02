@@ -1,0 +1,44 @@
+---
+interface Props {
+  /** Shell-style path shown in the bar, e.g. "~/writeups/karnak". */
+  path: string;
+}
+const { path } = Astro.props;
+---
+
+<header class="bar mono">
+  <div class="wrap row">
+    <a href="/" class="home">cd ~<span class="sr-only"> (back to the homepage)</span></a>
+    <span class="path" aria-hidden="true">guest@kelechi:{path}</span>
+  </div>
+</header>
+
+<style>
+  .bar {
+    border-bottom: 1px solid var(--color-line);
+    font-size: 0.8125rem;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    min-height: 3.5rem;
+  }
+  .home {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-cyan);
+    text-decoration-color: rgb(111 211 200 / 0.4);
+  }
+  .home:hover {
+    color: var(--color-amber);
+  }
+  .path {
+    color: var(--color-dim);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+</style>

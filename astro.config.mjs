@@ -7,6 +7,12 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   integrations: [react()],
 
+  markdown: {
+    // Highlighters inject inline style attributes, which the CSP blocks.
+    // Code blocks are styled from global.css instead.
+    syntaxHighlight: false,
+  },
+
   build: {
     // Keep every stylesheet and script as a file so the Content Security
     // Policy in vercel.json can stay strict ('self' only, no inline code).

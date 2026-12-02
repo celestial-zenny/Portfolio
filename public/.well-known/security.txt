@@ -1,0 +1,7 @@
+# Security contact for this site (RFC 9116).
+# Found a vulnerability here or in one of my projects? Email me; I read everything.
+# Looking for a challenge instead? Type `ctf` in the terminal on the homepage.
+
+Contact: mailto:kelechiazubuike2008@gmail.com
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en

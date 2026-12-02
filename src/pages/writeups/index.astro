@@ -1,0 +1,111 @@
+---
+import { getCollection } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import PageBar from "@/components/PageBar.astro";
+import Footer from "@/components/Footer.astro";
+import { site } from "@/data/site";
+
+const entries = (await getCollection("writeups")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  title={`Write-ups · ${site.name}`}
+  description="How I built my security tools and what broke along the way: detection labs, a codebase scanner and a Solana token auditor."
+  path="/writeups/"
+>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <PageBar path="~/writeups" />
+  <main id="content" class="wrap page">
+    <h1 class="section-head"><span class="path" aria-hidden="true">~/</span>writeups</h1>
+    <p class="lede">How I built things, and what broke along the way.</p>
+
+    <ul role="list" class="list">
+      {
+        entries.map((e) => (
+          <li class="item">
+            <span class={`kind mono kind-${e.data.kind}`}>[{e.data.kind}]</span>
+            <div>
+              <h2>
+                <a href={`/writeups/${e.id}/`}>{e.data.title}</a>
+              </h2>
+              <p>{e.data.summary}</p>
+              <p class="stack mono">{e.data.stack.join(" · ")}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .page {
+    padding-block: clamp(3.5rem, 9vw, 6.5rem);
+  }
+  .lede {
+    max-width: 60ch;
+    margin: -1rem 0 clamp(2rem, 5vw, 3rem);
+    color: var(--color-dim);
+  }
+  .list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-line);
+  }
+  .item {
+    display: grid;
+    grid-template-columns: 9ch minmax(0, 1fr);
+    gap: 0 1.5rem;
+    align-items: baseline;
+    padding: 1.6rem 0.75rem;
+    border-bottom: 1px solid var(--color-line);
+    transition: background-color 160ms var(--ease-out);
+  }
+  .item:hover,
+  .item:focus-within {
+    background: var(--color-panel);
+  }
+  .kind {
+    font-size: 0.875rem;
+  }
+  .kind-lab {
+    color: var(--color-amber);
+  }
+  .kind-project {
+    color: var(--color-cyan);
+  }
+  h2 {
+    margin: 0 0 0.4rem;
+    font-family: var(--font-sans);
+    font-size: clamp(1.125rem, 2vw, 1.3rem);
+    font-weight: 600;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  h2 a {
+    text-decoration-color: rgb(211 228 220 / 0.25);
+  }
+  .item p {
+    max-width: 65ch;
+    margin: 0;
+    color: var(--color-text);
+  }
+  .item .stack {
+    margin-top: 0.6rem;
+    color: var(--color-dim);
+    font-size: 0.8125rem;
+  }
+  @media (max-width: 47.99rem) {
+    .item {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+      padding-inline: 0;
+    }
+    .item:hover,
+    .item:focus-within {
+      background: transparent;
+    }
+  }
+</style>

@@ -19,11 +19,28 @@ const COMMANDS: Record<string, string> = {
   stack: "tools I use",
   now: "what I'm doing now",
   contact: "how to reach me",
+  writeups: "how I built things",
+  "cat <name>": "details on a project",
   "open <name>": "open a project's link",
   clear: "clear the screen",
 };
 
-const COMMAND_NAMES = ["help", "whoami", "projects", "ls", "labs", "stack", "now", "contact", "open", "clear", "sudo"];
+const COMMAND_NAMES = [
+  "help", "whoami", "projects", "ls", "labs", "stack", "now", "contact",
+  "writeups", "cat", "open", "clear", "sudo", "ctf", "submit",
+];
+
+// ---------- ctf ----------
+// Only the SHA-256 of the flag ships; the flag itself is never in the bundle.
+const FLAG_SHA256 = "a1d429f03d60a768fb3938336c4cbf69e82375169dc7e8b2552139f45d55e7fe";
+const HIDDEN_FILE = ".piece3";
+const HIDDEN_CONTENT = "oh1yq_1g";
+
+async function sha256(text: string): Promise<string | null> {
+  if (!window.crypto?.subtle) return null;
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -113,11 +130,74 @@ export function initTerminal() {
         break;
 
       case "projects":
-      case "ls":
+      case "ls": {
+        const all = command === "ls" && args.some((a) => /^-\w*a/.test(a));
+        if (all) print([[`  .  ..  ${HIDDEN_FILE}`, "hi"]]);
         print(site.projects.map((p): Line => [`  [${pad(p.type + "]", 6)}${p.name}`, "hi"]));
-        print(["Run open <name> to visit one."]);
-        goTo(SECTIONS.projects);
+        print(["Run cat <name> for details, or open <name> to visit one."]);
+        if (!all) goTo(SECTIONS.projects);
         break;
+      }
+
+      case "cat": {
+        const name = args[0];
+        if (!name) {
+          print([["usage: cat <name>", "err"]]);
+          break;
+        }
+        if (name === HIDDEN_FILE) {
+          print([[HIDDEN_CONTENT, "amber"], "Shifted, not encrypted. Thirteen places, to be exact."]);
+          break;
+        }
+        const project = findProject(name);
+        if (!project) {
+          print([[`cat: ${name}: No such file or directory`, "err"]]);
+          break;
+        }
+        print([
+          [`${project.name}  [${project.type}]`, "amber"],
+          [project.summary, "hi"],
+          `  ${pad("stack", 10)}${project.stack.join(", ")}`,
+          `  ${pad("status", 10)}${project.status}`,
+          ...(project.writeup ? [`  ${pad("write-up", 10)}/writeups/${project.writeup}/`] : []),
+          ...(project.visit ? [`  ${pad("visit", 10)}${project.visit}`] : []),
+          ...(project.source ? [`  ${pad("source", 10)}${project.source}`] : []),
+        ]);
+        break;
+      }
+
+      case "writeups":
+        print(["opening /writeups/ ..."]);
+        window.location.assign("/writeups/");
+        break;
+
+      case "ctf":
+        print([
+          ["There's a flag hidden on this site.", "amber"],
+          "It comes in three pieces: kelechi{1 + 2 + 3}",
+          "Piece one is where crawlers are told not to go.",
+          "Submit it with: submit <flag>",
+          "Nothing you do here is logged or sent anywhere.",
+        ]);
+        break;
+
+      case "submit": {
+        const guess = args.join(" ");
+        if (!guess) {
+          print([["usage: submit <flag>", "err"]]);
+          break;
+        }
+        sha256(guess).then((hash) => {
+          if (hash === null) print([["submit needs a secure (https) connection.", "err"]]);
+          else if (hash === FLAG_SHA256)
+            print([
+              ["Flag accepted. All three pieces.", "amber"],
+              `Tell me how you got it: ${site.email} (subject: ctf).`,
+            ]);
+          else print([["Wrong flag.", "err"], "Check the format: kelechi{...}"]);
+        });
+        break;
+      }
 
       case "labs":
         print(site.labs.map((l): Line => [`  ${l.title}`, "hi"]));
@@ -183,12 +263,12 @@ export function initTerminal() {
     const parts = value.split(/\s+/);
     if (parts.length <= 1) {
       const matches = COMMAND_NAMES.filter((c) => c.startsWith(value.toLowerCase()));
-      if (matches.length === 1) input.value = matches[0] + (matches[0] === "open" ? " " : "");
+      if (matches.length === 1) input.value = matches[0] + (["open", "cat", "submit"].includes(matches[0]) ? " " : "");
       else if (matches.length > 1) print([matches.join("  ")]);
-    } else if (parts[0].toLowerCase() === "open") {
+    } else if (["open", "cat"].includes(parts[0].toLowerCase())) {
       const partial = (parts[1] ?? "").toLowerCase();
       const matches = site.projects.map((p) => p.name).filter((n) => n.startsWith(partial));
-      if (matches.length === 1) input.value = `open ${matches[0]}`;
+      if (matches.length === 1) input.value = `${parts[0].toLowerCase()} ${matches[0]}`;
       else if (matches.length > 1) print([matches.join("  ")]);
     }
   }

@@ -1,0 +1,11 @@
+vault/notes.txt
+---------------
+piece 1 of 3 (base64): YnIzNGtfMXQ=
+
+piece 2 of 3 travels with this file, not inside it.
+
+piece 3 of 3 is on the homepage, in a file the terminal doesn't show you.
+hidden files start with a dot.
+
+flag format: kelechi{1 + 2 + 3}
+submit it in the terminal: submit <flag>

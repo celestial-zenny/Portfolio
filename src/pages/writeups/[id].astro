@@ -1,0 +1,124 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import PageBar from "@/components/PageBar.astro";
+import Footer from "@/components/Footer.astro";
+import { site } from "@/data/site";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("writeups");
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const repoLabel = entry.data.repo?.replace(/^https?:\/\/(www\.)?/, "");
+---
+
+<Base title={`${entry.data.title} · ${site.name}`} description={entry.data.summary} path={`/writeups/${entry.id}/`} type="article">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <PageBar path={`~/writeups/${entry.id}`} />
+  <main id="content" class="wrap">
+    <article class="article">
+      <header class="head">
+        <p class="meta mono">
+          <span class={`kind kind-${entry.data.kind}`}>[{entry.data.kind}]</span>
+          <span>{entry.data.stack.join(" · ")}</span>
+        </p>
+        <h1>{entry.data.title}</h1>
+        <p class="summary">{entry.data.summary}</p>
+      </header>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <footer class="end mono">
+        {
+          entry.data.repo && (
+            <p>
+              <span class="label">source</span>
+              <a href={entry.data.repo} rel="noopener noreferrer" target="_blank">
+                {repoLabel}
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </p>
+          )
+        }
+        <p>
+          <span class="label">more</span>
+          <a href="/writeups/">all write-ups</a>
+        </p>
+      </footer>
+    </article>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .article {
+    max-width: 46rem;
+    padding-block: clamp(3rem, 8vw, 5.5rem);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0 0 1.25rem;
+    color: var(--color-dim);
+    font-size: 0.8125rem;
+  }
+  .kind-lab {
+    color: var(--color-amber);
+  }
+  .kind-project {
+    color: var(--color-cyan);
+  }
+  h1 {
+    margin: 0 0 1.25rem;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.6rem, 6.5vw, 4.25rem);
+    line-height: 0.92;
+    color: var(--color-amber);
+    text-wrap: balance;
+  }
+  .summary {
+    margin: 0 0 clamp(2.25rem, 5vw, 3rem);
+    padding-bottom: clamp(2.25rem, 5vw, 3rem);
+    border-bottom: 1px solid var(--color-line);
+    font-size: clamp(1.0625rem, 1.8vw, 1.25rem);
+    line-height: 1.5;
+    color: var(--color-text);
+  }
+  .end {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: clamp(3rem, 7vw, 4.5rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line);
+    font-size: 0.875rem;
+  }
+  .end p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1.25rem;
+    margin: 0;
+  }
+  .end .label {
+    min-width: 6ch;
+    color: var(--color-dim);
+  }
+  .end a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-cyan);
+    text-decoration-color: rgb(111 211 200 / 0.4);
+    overflow-wrap: anywhere;
+  }
+  .end a:hover {
+    color: var(--color-amber);
+  }
+</style>

@@ -8,6 +8,18 @@ Everything on the page comes from [`src/data/site.ts`](src/data/site.ts): bio, p
 labs, roles, links and the footer line. Edit that file and rebuild; no component changes needed.
 Open `TODO` comments in it mark details still to confirm.
 
+## Write-ups
+
+Long-form write-ups live in `src/content/writeups/*.md` and build to `/writeups/<file-name>/`.
+Frontmatter: `title`, `summary`, `kind` (`project` or `lab`), `stack`, optional `repo` and
+`project`, and `order`. Link one from a project or lab in `site.ts` with `writeup: "<file-name>"`.
+Code blocks are not syntax-highlighted on purpose: highlighters add inline styles the CSP blocks.
+
+## Security contact
+
+`public/.well-known/security.txt` follows RFC 9116. Update its `Expires` date before
+2027-12-01, and add a `Canonical:` line once the domain is final.
+
 ## Development
 
 ```bash
@@ -44,7 +56,7 @@ npm run build && npm run og && npm run build
 ## Terminal
 
 The hero accepts `help`, `whoami`, `projects`, `labs`, `stack`, `now`, `contact`,
-`open <name>` and `clear`. Up and Down step through history, Tab completes.
+`writeups`, `cat <name>`, `open <name>` and `clear`, plus a couple it doesn't advertise. Up and Down step through history, Tab completes.
 Output is written with `textContent`, so nothing typed is ever parsed as HTML.
 
 ## Security headers
