@@ -4,3 +4,6 @@ node_modules/
 .env
 .env.*
 .DS_Store
+
+# Original photos keep their EXIF data; only the processed WebP is committed.
+photo/

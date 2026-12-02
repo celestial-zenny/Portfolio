@@ -1,0 +1,103 @@
+---
+import { site } from "@/data/site";
+const [user, domain] = site.email.split("@");
+---
+
+<section class="section" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 class="section-head" id="contact-h" tabindex="-1">
+      <span class="path" aria-hidden="true">~/</span>contact
+    </h2>
+    <p class="section-lede">Email is the fastest way to reach me.</p>
+
+    <a class="mail" href={`mailto:${site.email}`}>{user}<wbr />@{domain}</a>
+
+    <ul role="list" class="links mono">
+      {
+        site.links.map((l) => (
+          <li>
+            <a href={l.url} rel="noopener noreferrer me" target="_blank">
+              <span class="label">{l.label}</span>
+              <span class="handle">{l.handle}</span>
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .mail {
+    display: inline-block;
+    max-width: 100%;
+    font-family: var(--font-display);
+    /* VT323 glyphs are ~0.44em wide: size the address to fit the column. */
+    font-size: min(5.5rem, calc((min(100vw, 72rem) - 2 * var(--gutter)) / (var(--chars, 29) * 0.45)));
+    line-height: 1;
+    color: var(--color-amber);
+    text-decoration-line: underline;
+    text-decoration-color: rgb(255 181 71 / 0.35);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+    overflow-wrap: anywhere;
+  }
+  .mail:hover {
+    color: var(--color-amber);
+    text-decoration-color: var(--color-amber);
+  }
+
+  .links {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-line);
+    font-size: 0.875rem;
+  }
+  .links li {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .links li + li {
+    border-left: 1px solid var(--color-line);
+  }
+  .links a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-height: 2.75rem;
+    padding: 1.1rem 1rem;
+    text-decoration: none;
+    transition: background-color 160ms var(--ease-out);
+  }
+  .links a:hover {
+    background: var(--color-panel);
+  }
+  .label {
+    color: var(--color-dim);
+  }
+  .handle {
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+  }
+  .links a:hover .handle {
+    color: var(--color-amber);
+  }
+
+  @media (max-width: 47.99rem) {
+    .mail {
+      --chars: 19;
+    }
+    .links {
+      grid-template-columns: 1fr 1fr;
+    }
+    .links li + li {
+      border-left: 0;
+    }
+    .links li:nth-child(even) {
+      border-left: 1px solid var(--color-line);
+    }
+  }
+</style>

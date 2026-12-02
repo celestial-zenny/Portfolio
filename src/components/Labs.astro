@@ -1,0 +1,93 @@
+---
+import { site } from "@/data/site";
+const writeupsLabel = site.labsWriteups.replace(/^https?:\/\//, "");
+---
+
+<section class="section" id="labs" aria-labelledby="labs-h">
+  <div class="wrap">
+    <h2 class="section-head" id="labs-h" tabindex="-1">
+      <span class="path" aria-hidden="true">~/</span>labs
+    </h2>
+
+    <ul role="list" class="labs">
+      {
+        site.labs.map((lab) => (
+          <li class="lab">
+            <h3>{lab.title}</h3>
+            <p>{lab.detail}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="writeups mono">
+      <span class="label">write-ups</span>
+      <a href={site.labsWriteups} rel="noopener noreferrer" target="_blank">
+        {writeupsLabel}<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .labs {
+    display: grid;
+    gap: clamp(1.75rem, 4vw, 2.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lab {
+    display: grid;
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    gap: 0.5rem 2.5rem;
+    align-items: baseline;
+    padding: 0.25rem 0 0.25rem 1.25rem;
+    border-left: 2px solid var(--color-amber);
+  }
+
+  .lab h3 {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-amber);
+  }
+
+  .lab p {
+    max-width: 60ch;
+    margin: 0;
+    color: var(--color-text);
+    text-wrap: pretty;
+  }
+
+  .writeups {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1.5rem;
+    margin: clamp(2.5rem, 6vw, 3.5rem) 0 0;
+    font-size: 0.875rem;
+  }
+  .writeups .label {
+    color: var(--color-dim);
+  }
+  .writeups a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-cyan);
+    text-decoration-color: rgb(111 211 200 / 0.4);
+    overflow-wrap: anywhere;
+  }
+  .writeups a:hover {
+    color: var(--color-amber);
+  }
+
+  @media (max-width: 47.99rem) {
+    .lab {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

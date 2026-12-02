@@ -1,14 +1,21 @@
 ---
-import '@/styles/global.css';
+import Base from "@/layouts/Base.astro";
+import Hero from "@/components/Hero.astro";
+import Projects from "@/components/Projects.astro";
+import Labs from "@/components/Labs.astro";
+import Now from "@/components/Now.astro";
+import Contact from "@/components/Contact.astro";
+import Footer from "@/components/Footer.astro";
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Portfolio</title>
-  </head>
-  <body>
-    <h1>Portfolio</h1>
-  </body>
-</html>
+<Base>
+  <a class="skip-link" href="#projects">Skip the terminal</a>
+  <main>
+    <Hero />
+    <Projects />
+    <Labs />
+    <Now />
+    <Contact />
+  </main>
+  <Footer />
+</Base>

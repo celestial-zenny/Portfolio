@@ -1,0 +1,13 @@
+/* Loaded only when JavaScript is off: show the hero at once. */
+[data-boot-cmd],
+[data-intro],
+[data-log],
+[data-prompt],
+[data-quick] {
+  animation: none !important;
+  visibility: visible !important;
+}
+[data-prompt],
+[data-quick] {
+  display: none !important;
+}

@@ -1,0 +1,201 @@
+---
+import { site } from "@/data/site";
+---
+
+<section class="section" id="projects" aria-labelledby="projects-h">
+  <div class="wrap">
+    <h2 class="section-head" id="projects-h" tabindex="-1">
+      <span class="path" aria-hidden="true">~/</span>projects
+    </h2>
+
+    <div class="ls mono">
+      <div class="ls-head" aria-hidden="true">
+        <span>type</span><span>name</span><span>summary</span><span>stack</span><span>status</span><span>links</span>
+      </div>
+      <ul role="list" class="ls-rows">
+        {
+          site.projects.map((p) => (
+            <li class="row" id={`project-${p.name}`}>
+              <span class={`tag tag-${p.type}`}>
+                <span class="sr-only">Type: </span>[{p.type}]
+              </span>
+              <h3 class="name">{p.name}</h3>
+              <p class="summary">{p.summary}</p>
+              <p class="stack">
+                <span class="sr-only">Stack: </span>
+                {p.stack.join(" · ")}
+              </p>
+              <p class="status">
+                <span class="sr-only">Status: </span>
+                {p.status}
+              </p>
+              <p class="links">
+                {p.source && (
+                  <a href={p.source} rel="noopener noreferrer" target="_blank">
+                    source<span class="sr-only"> code for {p.name} (opens in a new tab)</span>
+                  </a>
+                )}
+                {p.visit && (
+                  <a href={p.visit} rel="noopener noreferrer" target="_blank">
+                    visit<span class="sr-only"> {p.name} (opens in a new tab)</span>
+                  </a>
+                )}
+                {!p.source && !p.visit && (<span class="none"><span aria-hidden="true">—</span><span class="sr-only">No public link yet</span></span>)}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ls {
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .ls-head,
+  .row {
+    display: grid;
+    grid-template-columns: 6.5ch 15ch minmax(0, 1fr) 13rem 10.5rem 7rem;
+    column-gap: 1.5rem;
+    align-items: baseline;
+  }
+
+  .ls-head {
+    padding: 0 0.75rem 0.75rem;
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-dim);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .ls-rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .row {
+    padding: 1.1rem 0.75rem;
+    border-bottom: 1px solid var(--color-line);
+    transition: background-color 160ms var(--ease-out);
+  }
+  .row:hover,
+  .row:focus-within {
+    background: var(--color-panel);
+  }
+
+  .row p,
+  .row h3 {
+    margin: 0;
+  }
+
+  .tag {
+    white-space: nowrap;
+  }
+  .tag-sec {
+    color: var(--color-cyan);
+  }
+  .tag-web3 {
+    color: var(--color-amber);
+  }
+  .tag-app {
+    color: var(--color-text);
+  }
+
+  .name {
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-text);
+  }
+
+  .summary {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    color: var(--color-text);
+    text-wrap: pretty;
+  }
+
+  .stack,
+  .status {
+    color: var(--color-dim);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-block: -0.75rem;
+    color: var(--color-cyan);
+    text-decoration-color: rgb(111 211 200 / 0.4);
+  }
+  .links a:hover {
+    color: var(--color-amber);
+  }
+  .none {
+    color: var(--color-dim);
+  }
+
+  .tag { grid-area: tag; }
+  .name { grid-area: name; }
+  .summary { grid-area: summary; }
+  .stack { grid-area: stack; }
+  .status { grid-area: status; }
+  .links { grid-area: links; }
+  .row {
+    grid-template-areas: "tag name summary stack status links";
+  }
+
+  @media (max-width: 68rem) {
+    .ls-head,
+    .row {
+      grid-template-columns: 6.5ch 13ch minmax(0, 1fr) 11rem;
+    }
+    .row {
+      grid-template-areas:
+        "tag name summary status"
+        ". . stack links";
+      row-gap: 0.35rem;
+    }
+    .ls-head span:nth-child(n + 4) {
+      display: none;
+    }
+    .ls-head span:nth-child(3) {
+      grid-column: 3 / -1;
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .ls-head {
+      display: none;
+    }
+    .row {
+      grid-template-columns: 7ch minmax(0, 1fr) auto;
+      grid-template-areas:
+        "tag name name"
+        "summary summary summary"
+        "stack stack stack"
+        "status status links";
+      row-gap: 0.4rem;
+      column-gap: 1ch;
+      padding: 1.25rem 0;
+    }
+    .row:hover,
+    .row:focus-within {
+      background: transparent;
+    }
+    .links {
+      justify-content: flex-end;
+    }
+  }
+</style>
