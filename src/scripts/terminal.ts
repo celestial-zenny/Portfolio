@@ -20,6 +20,9 @@ const COMMANDS: Record<string, string> = {
   now: "what I'm doing now",
   contact: "how to reach me",
   writeups: "how I built things",
+  "man kelechi": "the manual",
+  neofetch: "system info",
+  history: "what's been typed here",
   "cat <name>": "details on a project",
   "open <name>": "open a project's link",
   clear: "clear the screen",
@@ -28,6 +31,25 @@ const COMMANDS: Record<string, string> = {
 const COMMAND_NAMES = [
   "help", "whoami", "projects", "ls", "labs", "stack", "now", "contact",
   "writeups", "cat", "open", "clear", "sudo", "ctf", "submit",
+  "man", "neofetch", "history", "curl", "wget", "exit", "rm",
+];
+
+// Shown before this session's own commands, so `history` never starts empty.
+const PAST_HISTORY = [
+  "nmap -sV 127.0.0.1",
+  "vim karnak/rules/secrets.py",
+  "/var/ossec/bin/wazuh-logtest",
+  'git commit -m "fix: the fix for the fix"',
+  "sudo apt install coffee",
+];
+
+const LOGO = [
+  " _  __ ",
+  "| |/ / ",
+  "| ' /  ",
+  "| . \\  ",
+  "|_|\\_\\ ",
+  "       ",
 ];
 
 // ---------- ctf ----------
@@ -68,7 +90,22 @@ export function initTerminal() {
       const p = document.createElement("p");
       const [text, tone] = typeof line === "string" ? [line, "out" as Tone] : line;
       p.className = tone;
-      p.textContent = text;
+      p.textContent = text || " "; // a space keeps blank lines from collapsing
+      log.appendChild(p);
+    }
+    log.scrollTop = log.scrollHeight;
+  }
+
+  // One line made of differently coloured parts, for output like neofetch.
+  function printParts(lines: [string, Tone][][]) {
+    for (const parts of lines) {
+      const p = document.createElement("p");
+      for (const [text, tone] of parts) {
+        const span = document.createElement("span");
+        span.className = tone;
+        span.textContent = text;
+        p.appendChild(span);
+      }
       log.appendChild(p);
     }
     log.scrollTop = log.scrollHeight;
@@ -178,6 +215,7 @@ export function initTerminal() {
           "Piece one is where crawlers are told not to go.",
           "Submit it with: submit <flag>",
           "Nothing you do here is logged or sent anywhere.",
+          "Solvers so far: /hall-of-fame/",
         ]);
         break;
 
@@ -192,7 +230,8 @@ export function initTerminal() {
           else if (hash === FLAG_SHA256)
             print([
               ["Flag accepted. All three pieces.", "amber"],
-              `Tell me how you got it: ${site.email} (subject: ctf).`,
+              `Email the flag and the handle you want listed to ${site.email}`,
+              "(subject: ctf) and I'll add you to /hall-of-fame/.",
             ]);
           else print([["Wrong flag.", "err"], "Check the format: kelechi{...}"]);
         });
@@ -249,6 +288,104 @@ export function initTerminal() {
         log.replaceChildren();
         break;
 
+      case "man": {
+        const page = args[0]?.toLowerCase();
+        if (!page) {
+          print([["What manual page do you want?", "err"], "For example, try man kelechi"]);
+          break;
+        }
+        if (page !== "kelechi") {
+          print([[`No manual entry for ${args[0]}`, "err"], "Try man kelechi"]);
+          break;
+        }
+        const h = (t: string): Line => [t, "amber"];
+        const narrow = !window.matchMedia("(min-width: 48rem)").matches;
+        const i = narrow ? "  " : "       ";
+        print([
+          h(narrow ? "KELECHI(1)" : "KELECHI(1)                User Commands"),
+          "",
+          h("NAME"),
+          [`${i}kelechi - breaks things to learn how they hold together`, "hi"],
+          "",
+          h("SYNOPSIS"),
+          [`${i}kelechi [--break] [--build] [--write]`, "hi"],
+          "",
+          h("DESCRIPTION"),
+          `${i}${site.headline}, ${site.location}.`,
+          `${i}${site.focus}`,
+          "",
+          h("OPTIONS"),
+          `${i}--break   ${site.labs.map((l) => l.title.toLowerCase()).slice(0, 2).join(", ")}`,
+          `${i}--build   ${site.projects.slice(0, 4).map((p) => p.name).join(", ")}`,
+          `${i}--write   write-ups, Substack, Medium`,
+          "",
+          h("CURRENTLY"),
+          ...site.now.slice(0, 3).map((r) => `${i}${r.role}, ${r.org}`),
+          "",
+          h("SEE ALSO"),
+          `${i}projects(1), labs(1), writeups(1), contact(1)`,
+          "",
+          h("BUGS"),
+          `${i}Will ask why your login endpoint returns 200 on a wrong password.`,
+        ]);
+        break;
+      }
+
+      case "neofetch": {
+        const facts: [string, string][] = [
+          ["os", "Parrot Security"],
+          ["host", window.location.host || "localhost"],
+          ["kernel", "curiosity 2.0"],
+          ["uptime", site.headline.replace(/^.*, /, "")],
+          ["shell", "this one"],
+          ["packages", `${site.projects.length} projects, ${site.labs.length} labs`],
+          ["location", site.location],
+          ["focus", "security first"],
+        ];
+        const info: [string, Tone][][] = [
+          [["guest", "amber"], ["@", "out"], ["kelechi", "amber"]],
+          [["-------------", "out"]],
+          ...facts.map(([k, v]): [string, Tone][] => [[k.padEnd(10), "amber"], [v, "hi"]]),
+        ];
+        // Side by side when there's room, stacked on narrow screens.
+        if (window.matchMedia("(min-width: 48rem)").matches) {
+          const rows = Math.max(LOGO.length, info.length);
+          printParts(
+            Array.from({ length: rows }, (_, i): [string, Tone][] => [
+              [`${LOGO[i] ?? " ".repeat(LOGO[0].length)}   `, "amber"],
+              ...(info[i] ?? []),
+            ]),
+          );
+        } else {
+          printParts([...LOGO.slice(0, -1).map((l): [string, Tone][] => [[l, "amber"]]), [["", "out"]], ...info]);
+        }
+        break;
+      }
+
+      case "history": {
+        const all = [...PAST_HISTORY, ...history];
+        print(all.map((c, i): Line => [`  ${String(i + 1).padStart(3)}  ${c}`, i < PAST_HISTORY.length ? "out" : "hi"]));
+        break;
+      }
+
+      case "curl":
+      case "wget": {
+        print([
+          [`${command}: this is a website, not a shell.`, "err"],
+          "Run it in a real terminal. Some files here answer with more than a body:",
+          [`  curl -sI ${window.location.origin}/robots.txt`, "hi"],
+        ]);
+        break;
+      }
+
+      case "exit":
+        print(["There is no exit. Only clear."]);
+        break;
+
+      case "rm":
+        print([["rm: cannot remove: Permission denied. Nice try.", "err"]]);
+        break;
+
       case "sudo":
         print([["guest is not in the sudoers file. This incident will be reported.", "err"]]);
         break;
@@ -263,8 +400,10 @@ export function initTerminal() {
     const parts = value.split(/\s+/);
     if (parts.length <= 1) {
       const matches = COMMAND_NAMES.filter((c) => c.startsWith(value.toLowerCase()));
-      if (matches.length === 1) input.value = matches[0] + (["open", "cat", "submit"].includes(matches[0]) ? " " : "");
+      if (matches.length === 1) input.value = matches[0] + (["open", "cat", "submit", "man"].includes(matches[0]) ? " " : "");
       else if (matches.length > 1) print([matches.join("  ")]);
+    } else if (parts[0].toLowerCase() === "man" && "kelechi".startsWith((parts[1] ?? "").toLowerCase())) {
+      input.value = "man kelechi";
     } else if (["open", "cat"].includes(parts[0].toLowerCase())) {
       const partial = (parts[1] ?? "").toLowerCase();
       const matches = site.projects.map((p) => p.name).filter((n) => n.startsWith(partial));

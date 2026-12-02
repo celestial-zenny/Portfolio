@@ -5,6 +5,7 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+  site: "https://zennychukwu.vercel.app",
   integrations: [react()],
 
   markdown: {

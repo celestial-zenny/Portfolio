@@ -35,6 +35,13 @@ export interface SocialLink {
   url: string;
 }
 
+export interface Solver {
+  handle: string;
+  /** ISO date they solved it, e.g. "2026-12-03". */
+  date: string;
+  link?: string;
+}
+
 export const site = {
   // Live domain, used for canonical and Open Graph URLs. Empty emits relative URLs.
   url: "https://zennychukwu.vercel.app",
@@ -157,6 +164,10 @@ export const site = {
     { label: "Medium", handle: "@celestialzenny", url: "https://medium.com/@celestialzenny" },
     { label: "X", handle: "@celestialzenny", url: "https://x.com/celestialzenny" },
   ] satisfies SocialLink[] as SocialLink[],
+
+  // People who solved the terminal CTF, newest first. Add them by hand after they email the flag.
+  // `link` is optional and should be a profile they asked you to use.
+  hallOfFame: [] as Solver[],
 
   footerNote: "No cookies, no trackers. This site collects nothing.",
 };

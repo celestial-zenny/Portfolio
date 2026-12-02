@@ -17,7 +17,10 @@ const entries = (await getCollection("writeups")).sort((a, b) => a.data.order - 
   <PageBar path="~/writeups" />
   <main id="content" class="wrap page">
     <h1 class="section-head"><span class="path" aria-hidden="true">~/</span>writeups</h1>
-    <p class="lede">How I built things, and what broke along the way.</p>
+    <p class="lede">
+      How I built things, and what broke along the way.
+      <a class="mono rss" href="/writeups/rss.xml">rss</a>
+    </p>
 
     <ul role="list" class="list">
       {
@@ -47,6 +50,15 @@ const entries = (await getCollection("writeups")).sort((a, b) => a.data.order - 
     max-width: 60ch;
     margin: -1rem 0 clamp(2rem, 5vw, 3rem);
     color: var(--color-dim);
+  }
+  .rss {
+    margin-left: 0.5rem;
+    color: var(--color-cyan);
+    font-size: 0.875rem;
+    text-decoration-color: rgb(111 211 200 / 0.4);
+  }
+  .rss:hover {
+    color: var(--color-amber);
   }
   .list {
     margin: 0;

@@ -15,6 +15,13 @@ Frontmatter: `title`, `summary`, `kind` (`project` or `lab`), `stack`, optional 
 `project`, and `order`. Link one from a project or lab in `site.ts` with `writeup: "<file-name>"`.
 Code blocks are not syntax-highlighted on purpose: highlighters add inline styles the CSP blocks.
 
+The feed at `/writeups/rss.xml` is built from the same files.
+
+## Hall of fame
+
+People who solve the terminal CTF email the flag. Add them to `hallOfFame` in `site.ts`
+(`handle`, `date`, optional `link`), newest first, and they show up on `/hall-of-fame/`.
+
 ## Security contact
 
 `public/.well-known/security.txt` follows RFC 9116. Update its `Expires` date before
@@ -56,7 +63,7 @@ npm run build && npm run og && npm run build
 ## Terminal
 
 The hero accepts `help`, `whoami`, `projects`, `labs`, `stack`, `now`, `contact`,
-`writeups`, `cat <name>`, `open <name>` and `clear`, plus a couple it doesn't advertise. Up and Down step through history, Tab completes.
+`writeups`, `cat <name>`, `open <name>` and `clear`, plus `man kelechi`, `neofetch`, `history` and a few it doesn't advertise. Up and Down step through history, Tab completes.
 Output is written with `textContent`, so nothing typed is ever parsed as HTML.
 
 ## Security headers
