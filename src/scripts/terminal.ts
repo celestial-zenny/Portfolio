@@ -8,6 +8,7 @@ type Line = string | [string, Tone];
 const SECTIONS = {
   projects: "projects",
   labs: "labs",
+  services: "services",
   now: "now",
   contact: "contact",
 } as const;
@@ -17,6 +18,7 @@ const COMMANDS: Record<string, string> = {
   whoami: "who runs this machine",
   projects: "things I've built",
   labs: "security labs and write-ups",
+  services: "freelance work and rates",
   stack: "tools I use",
   now: "what I'm doing now",
   contact: "how to reach me",
@@ -31,7 +33,7 @@ const COMMANDS: Record<string, string> = {
 };
 
 const COMMAND_NAMES = [
-  "help", "whoami", "projects", "ls", "labs", "stack", "now", "contact",
+  "help", "whoami", "projects", "ls", "labs", "services", "stack", "now", "contact",
   "writeups", "uses", "cat", "open", "clear", "sudo", "ctf", "submit",
   "man", "neofetch", "history", "curl", "wget", "exit", "rm",
   "unlock", "hint", "download",
@@ -313,8 +315,25 @@ export function initTerminal() {
         goTo(SECTIONS.labs);
         break;
 
+      case "services": {
+        // Follows the Nigeria / International toggle in the section.
+        const usd = document.querySelector<HTMLElement>("[data-services]")?.dataset.currency === "usd";
+        for (const g of site.services.groups) {
+          print([[g.name.toLowerCase(), "amber"]]);
+          print(
+            g.items.map((s): Line => [
+              `  ${pad(s.name, 31)}from ${usd ? "$" : "₦"}${(usd ? s.usd : s.ngn).toLocaleString("en-US")}${s.unit ? ` ${s.unit}` : ""}`,
+              "hi",
+            ]),
+          );
+        }
+        print([`Quotes: ${site.email} or WhatsApp +${site.whatsapp}`]);
+        goTo(SECTIONS.services);
+        break;
+      }
+
       case "now":
-        print(site.now.map((r): Line => [`  ${r.role}, ${r.org}`, "hi"]));
+        print(site.now.map((r): Line => [`  ${r.role}, ${r.org}${r.done ? " (completed)" : ""}`, r.done ? "out" : "hi"]));
         goTo(SECTIONS.now);
         break;
 

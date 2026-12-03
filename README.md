@@ -8,6 +8,13 @@ Everything on the page comes from [`src/data/site.ts`](src/data/site.ts): bio, p
 labs, roles, links and the footer line. Edit that file and rebuild; no component changes needed.
 Open `TODO` comments in it mark details still to confirm.
 
+## Services and prices
+
+The `~/services` section is built from `services` in `site.ts`: four groups, each service with a
+summary, what's included, delivery time and two separate starting rates (`ngn` for Nigeria, `usd`
+for international). The Nigeria / International toggle runs in the browser and stores nothing.
+Quote links are plain `mailto:` and WhatsApp links; there are no forms.
+
 ## Write-ups
 
 Long-form write-ups live in `src/content/writeups/*.md` and build to `/writeups/<file-name>/`.

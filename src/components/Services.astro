@@ -1,0 +1,306 @@
+---
+import { site } from "@/data/site";
+
+const { groups, notes } = site.services;
+const money = (n: number) => n.toLocaleString("en-US");
+const slug = (s: string) => s.toLowerCase().replace(/\W+/g, "-");
+const quote = (group: string) => {
+  const text = `Quote: ${group}`;
+  return {
+    mail: `mailto:${site.email}?subject=${encodeURIComponent(text)}`,
+    whatsapp: `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`,
+  };
+};
+---
+
+<section class="section" id="services" aria-labelledby="services-h" data-services data-currency="ngn">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="section-head" id="services-h" tabindex="-1">
+        <span class="path" aria-hidden="true">~/</span>services
+      </h2>
+      <!-- Shown by the script; without JavaScript the Nigeria rates stay visible. -->
+      <div class="rates mono" role="group" aria-label="Show prices for" data-rates hidden>
+        <button type="button" aria-pressed="true" data-rate="ngn">Nigeria</button>
+        <span class="sep" aria-hidden="true">/</span>
+        <button type="button" aria-pressed="false" data-rate="usd">International</button>
+      </div>
+    </div>
+    <p class="section-lede">Freelance work I take on. Every price is a starting point.</p>
+    <p class="sr-only" aria-live="polite" data-rate-status></p>
+
+    {
+      groups.map((g) => {
+        const q = quote(g.name);
+        return (
+          <div class="group" aria-labelledby={`svc-${slug(g.name)}`}>
+            <h3 class="group-name mono" id={`svc-${slug(g.name)}`}>
+              <span aria-hidden="true">## </span>
+              {g.name.toLowerCase()}
+            </h3>
+            <ul role="list" class="rows">
+              {g.items.map((s) => (
+                <li class="row">
+                  <h4 class="name mono">{s.name}</h4>
+                  <div class="body">
+                    <p class="summary">{s.summary}</p>
+                    <p class="includes mono">
+                      <span class="sr-only">Includes: </span>
+                      {s.includes.join(" · ")}
+                    </p>
+                  </div>
+                  <p class="time mono">
+                    <span class="sr-only">Delivery: </span>
+                    {s.time ?? (s.unit === "per month" ? "ongoing" : "by scope")}
+                  </p>
+                  <p class="price mono">
+                    <span data-cur="ngn">
+                      from ₦{money(s.ngn)}
+                      {s.unit && <span class="unit"> {s.unit}</span>}
+                    </span>
+                    <span data-cur="usd" hidden>
+                      from ${money(s.usd)}
+                      {s.unit && <span class="unit"> {s.unit}</span>}
+                    </span>
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <p class="quote mono">
+              <span class="label">get a quote</span>
+              <a href={q.mail}>
+                email<span class="sr-only"> for a quote on {g.name} work</span>
+              </a>
+              <a href={q.whatsapp} rel="noopener noreferrer" target="_blank">
+                whatsapp<span class="sr-only"> for a quote on {g.name} work (opens in a new tab)</span>
+              </a>
+            </p>
+          </div>
+        );
+      })
+    }
+
+    <ul role="list" class="notes">
+      {notes.map((n) => <li>{n}</li>)}
+    </ul>
+  </div>
+</section>
+
+<script>
+  // Swaps between the two rate cards. Client-side only: nothing is stored.
+  const section = document.querySelector<HTMLElement>("[data-services]");
+  const rates = section?.querySelector<HTMLElement>("[data-rates]");
+  const status = section?.querySelector<HTMLElement>("[data-rate-status]");
+  if (section && rates) {
+    rates.hidden = false;
+    const buttons = rates.querySelectorAll<HTMLButtonElement>("[data-rate]");
+    buttons.forEach((button) =>
+      button.addEventListener("click", () => {
+        const rate = button.dataset.rate as "ngn" | "usd";
+        if (section.dataset.currency === rate) return;
+        section.dataset.currency = rate;
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+        section.querySelectorAll<HTMLElement>("[data-cur]").forEach((el) => {
+          el.hidden = el.dataset.cur !== rate;
+        });
+        if (status) status.textContent = rate === "ngn" ? "Showing Nigeria rates in naira." : "Showing international rates in US dollars.";
+      }),
+    );
+  }
+</script>
+
+<style>
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+  .head .section-head {
+    margin-bottom: 0;
+  }
+
+  .rates {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+  }
+  .rates[hidden] {
+    display: none;
+  }
+  .rates button {
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--color-line);
+    background: transparent;
+    color: var(--color-dim);
+    font: inherit;
+    cursor: pointer;
+    transition:
+      color 160ms var(--ease-out),
+      border-color 160ms var(--ease-out);
+  }
+  .rates button:hover {
+    color: var(--color-text);
+  }
+  .rates button[aria-pressed="true"] {
+    border-color: var(--color-amber);
+    color: var(--color-amber);
+  }
+  .sep {
+    color: var(--color-line);
+  }
+
+  .section-lede {
+    margin: 1.25rem 0 clamp(2rem, 5vw, 3rem);
+  }
+
+  .group + .group {
+    margin-top: clamp(2.5rem, 6vw, 3.5rem);
+  }
+  .group-name {
+    margin: 0 0 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-amber);
+  }
+
+  .rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-line);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr) 7.5rem 13rem;
+    column-gap: 1.5rem;
+    align-items: baseline;
+    padding: 1.1rem 0.75rem;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    transition: background-color 160ms var(--ease-out);
+  }
+  .row:hover {
+    background: var(--color-panel);
+  }
+  .row p,
+  .row h4 {
+    margin: 0;
+  }
+
+  .name {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-text);
+  }
+  .summary {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    color: var(--color-text);
+    text-wrap: pretty;
+  }
+  .includes {
+    margin-top: 0.35rem !important;
+    color: var(--color-dim);
+    font-size: 0.8125rem;
+  }
+  .time {
+    color: var(--color-dim);
+    white-space: nowrap;
+  }
+  .price {
+    white-space: nowrap;
+    text-align: right;
+    color: var(--color-amber);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .price [hidden] {
+    display: none;
+  }
+  .unit {
+    color: var(--color-dim);
+    font-weight: 400;
+  }
+
+  .quote {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1.25rem;
+    margin: 0.5rem 0 0;
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+  }
+  .quote .label {
+    color: var(--color-dim);
+  }
+  .quote a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-cyan);
+    text-decoration-color: rgb(111 211 200 / 0.4);
+  }
+  .quote a:hover {
+    color: var(--color-amber);
+  }
+
+  .notes {
+    max-width: 70ch;
+    margin: clamp(2.5rem, 6vw, 3.5rem) 0 0;
+    padding: 1.25rem 0 0;
+    list-style: none;
+    border-top: 1px solid var(--color-line);
+    color: var(--color-dim);
+    font-size: 0.875rem;
+  }
+  .notes li + li {
+    margin-top: 0.4rem;
+  }
+  .notes li::before {
+    content: "# ";
+    font-family: var(--font-mono);
+  }
+
+  @media (max-width: 68rem) {
+    .row {
+      grid-template-columns: 12rem minmax(0, 1fr) 13rem;
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        "name body price"
+        "name body time";
+      row-gap: 0.25rem;
+    }
+    .name { grid-area: name; }
+    .body { grid-area: body; }
+    .price { grid-area: price; }
+    .time { grid-area: time; text-align: right; align-self: start; }
+  }
+
+  @media (max-width: 47.99rem) {
+    .row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: none;
+      grid-template-areas:
+        "name name"
+        "body body"
+        "price time";
+      row-gap: 0.5rem;
+      padding: 1.25rem 0;
+    }
+    .row:hover {
+      background: transparent;
+    }
+    .price {
+      text-align: left;
+    }
+    .quote {
+      padding: 0;
+    }
+  }
+</style>

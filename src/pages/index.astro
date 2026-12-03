@@ -3,6 +3,7 @@ import Base from "@/layouts/Base.astro";
 import Hero from "@/components/Hero.astro";
 import Projects from "@/components/Projects.astro";
 import Labs from "@/components/Labs.astro";
+import Services from "@/components/Services.astro";
 import Now from "@/components/Now.astro";
 import Contact from "@/components/Contact.astro";
 import Footer from "@/components/Footer.astro";
@@ -10,11 +11,15 @@ import Footer from "@/components/Footer.astro";
 
 <Base>
   <Fragment set:html="<!-- Reading the source? There's a flag hidden on this site. Type ctf in the terminal. -->" />
-  <a class="skip-link" href="#projects">Skip the terminal</a>
+  <nav class="skip-nav" aria-label="Skip links">
+    <a class="skip-link" href="#projects">Skip the terminal</a>
+    <a class="skip-link" href="#services">Services</a>
+  </nav>
   <main>
     <Hero />
     <Projects />
     <Labs />
+    <Services />
     <Now />
     <Contact />
   </main>

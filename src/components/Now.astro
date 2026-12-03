@@ -9,7 +9,7 @@ import { site } from "@/data/site";
     </h2>
 
     <table class="ps mono">
-      <caption class="sr-only">Roles I hold right now</caption>
+      <caption class="sr-only">Roles I hold right now, then recently completed ones</caption>
       <thead>
         <tr>
           <th scope="col">pid</th>
@@ -21,7 +21,7 @@ import { site } from "@/data/site";
       <tbody>
         {
           site.now.map((r, i) => (
-            <tr>
+            <tr class={r.done ? "done" : undefined}>
               <td class="pid">{101 + i}</td>
               <th scope="row" class="role">{r.role}</th>
               <td class="org">{r.org}</td>
@@ -75,6 +75,13 @@ import { site } from "@/data/site";
     width: 9ch;
     color: var(--color-dim);
     white-space: nowrap;
+  }
+
+  /* Finished roles: same row, dimmed. */
+  .done .role,
+  .done .org {
+    color: var(--color-dim);
+    font-weight: 400;
   }
 
   tbody tr {
