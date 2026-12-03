@@ -1,6 +1,13 @@
 ---
 import { site } from "@/data/site";
 
+interface Props {
+  /** On the /services/ page the heading is the page's h1. */
+  standalone?: boolean;
+}
+const { standalone = false } = Astro.props;
+const Heading = standalone ? "h1" : "h2";
+
 const { groups, notes } = site.services;
 const money = (n: number) => n.toLocaleString("en-US");
 const slug = (s: string) => s.toLowerCase().replace(/\W+/g, "-");
@@ -13,12 +20,12 @@ const quote = (service: string) => {
 };
 ---
 
-<section class="section" id="services" aria-labelledby="services-h" data-services data-currency="ngn">
+<section class:list={["section", { standalone }]} id="services" aria-labelledby="services-h" data-services data-currency="ngn">
   <div class="wrap">
     <div class="head">
-      <h2 class="section-head" id="services-h" tabindex="-1">
+      <Heading class="section-head" id="services-h" tabindex="-1">
         <span class="path" aria-hidden="true">~/</span>services
-      </h2>
+      </Heading>
       <!-- Shown by the script; without JavaScript the Nigeria rates stay visible. -->
       <div class="rates mono" role="group" aria-label="Show prices for" data-rates hidden>
         <button type="button" aria-pressed="true" data-rate="ngn">Nigeria</button>
@@ -112,6 +119,10 @@ const quote = (service: string) => {
 </script>
 
 <style>
+  .standalone {
+    border-top: 0;
+  }
+
   .head {
     display: flex;
     flex-wrap: wrap;

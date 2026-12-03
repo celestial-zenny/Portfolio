@@ -4,6 +4,7 @@
 
 import { readFile, readdir, mkdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
@@ -45,6 +46,17 @@ for (const file of (await readdir(dir)).filter((f) => f.endsWith(".md"))) {
   const d = frontmatter(await readFile(join(dir, file), "utf8"));
   cards.push({ out: `writeups/${id}.png`, path: `~/writeups/${id}`, tag: d.kind, title: d.title, foot: d.stack.join(" · ") });
 }
+// Services: starting price per group, read from the content file (Node strips the TS types).
+const { site } = await import(pathToFileURL(join(root, "src", "data", "site.ts")).href);
+const ngn = (n) => `₦${n.toLocaleString("en-US")}`;
+cards.push({
+  out: "services.png",
+  path: "~/services",
+  tag: "services",
+  title: "Websites, security reviews and writing",
+  foot: "Nigeria and international rates",
+  rows: site.services.groups.map((g) => [g.name.toLowerCase(), `from ${ngn(Math.min(...g.items.map((i) => i.ngn)))}`]),
+});
 cards.push(
   { out: "writeups.png", path: "~/writeups", tag: "index", title: "How I built things, and what broke along the way", foot: "Write-ups" },
   { out: "uses.png", path: "~/uses", tag: "uses", title: "The OS, tools and services I use day to day", foot: "Parrot · Wazuh · Burp Suite · Python · Rust" },
@@ -62,13 +74,25 @@ body::after{content:"";position:absolute;inset:0;background:repeating-linear-gra
 .bar .ps1{color:#6fd3c8}
 main{position:absolute;left:64px;right:64px;top:116px;bottom:120px;display:flex;flex-direction:column;justify-content:center;border-left:4px solid #ffb547;padding-left:40px}
 .tag{font-size:26px;font-weight:500;color:${c.tag === "project" ? "#6fd3c8" : "#ffb547"};margin-bottom:20px}
+.split{flex-direction:row;align-items:center;justify-content:space-between;gap:48px}
+.split .lead{flex:1;min-width:0}
+.rows{width:390px;flex:none;margin:0;padding:0;list-style:none;border-top:1px solid #1f3236;font-size:24px}
+.rows li{display:flex;justify-content:space-between;gap:24px;padding:16px 4px;border-bottom:1px solid #1f3236}
+.rows .k{color:#6fd3c8}
+.rows .v{color:#ffb547;font-weight:500}
 h1{font-family:VT323;font-weight:400;font-size:var(--size);line-height:.95;color:#ffb547;text-shadow:0 0 18px rgb(255 181 71/.25);text-wrap:balance}
 footer{position:absolute;left:64px;right:64px;bottom:44px;display:flex;justify-content:space-between;align-items:baseline;gap:40px;font-size:22px}
 footer .stack{color:#6f8d86;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 footer .who{color:#d3e4dc;white-space:nowrap}
 </style></head><body>
 <div class="bar"><span><span class="ps1">guest@kelechi</span>:${escape(c.path)}$</span><span>zennychukwu.vercel.app</span></div>
-<main><p class="tag">[${escape(c.tag)}]</p><h1>${escape(c.title)}</h1></main>
+${
+  c.rows
+    ? `<main class="split"><div class="lead"><p class="tag">[${escape(c.tag)}]</p><h1>${escape(c.title)}</h1></div><ul class="rows">${c.rows
+        .map(([k, v]) => `<li><span class="k">${escape(k)}</span><span class="v">${escape(v)}</span></li>`)
+        .join("")}</ul></main>`
+    : `<main><p class="tag">[${escape(c.tag)}]</p><h1>${escape(c.title)}</h1></main>`
+}
 <footer><span class="stack">${escape(c.foot)}</span><span class="who">Ekuma Kelechi Azubuike</span></footer>
 </body></html>`;
 

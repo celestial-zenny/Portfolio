@@ -1,0 +1,22 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageBar from "@/components/PageBar.astro";
+import Services from "@/components/Services.astro";
+import Footer from "@/components/Footer.astro";
+import { site } from "@/data/site";
+---
+
+<Base
+  title={`Services · ${site.name}`}
+  description="Freelance websites, web apps, security reviews, technical writing and Web3 community work, with Nigeria and international rates."
+  path="/services/"
+  image="/og/services.png"
+  imageAlt="Services: websites, security reviews and writing, with starting prices"
+>
+  <a class="skip-link" href="#services">Skip to content</a>
+  <PageBar path="~/services" />
+  <main id="content">
+    <Services standalone />
+  </main>
+  <Footer />
+</Base>
