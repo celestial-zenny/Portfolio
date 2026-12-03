@@ -1,0 +1,181 @@
+---
+import { site } from "@/data/site";
+
+// Security first, otherwise keep the order from the data file.
+const certs = [...site.certs].sort((a, b) => Number(b.security) - Number(a.security));
+---
+
+<section class="section" id="certs" aria-labelledby="certs-h">
+  <div class="wrap">
+    <h2 class="section-head" id="certs-h" tabindex="-1">
+      <span class="path" aria-hidden="true">~/</span>certs
+    </h2>
+
+    <div class="ls mono">
+      <div class="ls-head" aria-hidden="true">
+        <span>issuer</span><span>certificate</span><span>issued</span><span>verify</span>
+      </div>
+      <ul role="list" class="rows">
+        {
+          certs.map((c) => (
+            <li class="row">
+              <p class="issuer">
+                <span class="sr-only">Issuer: </span>
+                {c.issuer}
+              </p>
+              <div class="cert">
+                <h3 class="name">{c.name}</h3>
+                {c.modules && (
+                  <p class="modules">
+                    <span class="sr-only">Modules: </span>
+                    {c.modules.join(" · ")}
+                  </p>
+                )}
+              </div>
+              <p class="date">
+                <span class="sr-only">Issued: </span>
+                <time datetime={c.datetime}>{c.date}</time>
+              </p>
+              <p class="verify">
+                {c.verify ? (
+                  <a href={c.verify} rel="noopener noreferrer" target="_blank">
+                    Verify<span class="sr-only"> {c.name} on Credly (opens in a new tab)</span>
+                  </a>
+                ) : (
+                  <span class="status">{c.status ?? "—"}</span>
+                )}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <p class="all mono">
+      <a href={site.credly} rel="noopener noreferrer" target="_blank">
+        All badges on Credly<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .ls {
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .ls-head,
+  .row {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr) 6.5rem 16rem;
+    grid-template-areas: "issuer cert date verify";
+    column-gap: 1.5rem;
+    align-items: baseline;
+  }
+
+  .ls-head {
+    padding: 0 0.75rem 0.75rem;
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-dim);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .ls-head span:last-child {
+    text-align: right;
+  }
+
+  .rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .row {
+    padding: 1.1rem 0.75rem;
+    border-bottom: 1px solid var(--color-line);
+    transition: background-color 160ms var(--ease-out);
+  }
+  .row:hover,
+  .row:focus-within {
+    background: var(--color-panel);
+  }
+  .row p,
+  .row h3 {
+    margin: 0;
+  }
+
+  .issuer { grid-area: issuer; color: var(--color-dim); }
+  .cert { grid-area: cert; }
+  .date { grid-area: date; color: var(--color-dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .verify { grid-area: verify; text-align: right; }
+
+  .name {
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-text);
+  }
+  .modules {
+    margin-top: 0.35rem !important;
+    color: var(--color-dim);
+    font-size: 0.8125rem;
+    text-wrap: pretty;
+  }
+
+  .verify a,
+  .all a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-cyan);
+    text-decoration-color: rgb(111 211 200 / 0.4);
+  }
+  .verify a {
+    margin-block: -0.75rem;
+  }
+  .verify a:hover,
+  .all a:hover {
+    color: var(--color-amber);
+  }
+  .status {
+    color: var(--color-amber);
+    white-space: nowrap;
+  }
+
+  .all {
+    margin: 1rem 0 0;
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 68rem) {
+    .ls-head,
+    .row {
+      grid-template-columns: 10rem minmax(0, 1fr) 5.5rem 16.5rem;
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .ls-head {
+      display: none;
+    }
+    .row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "issuer issuer"
+        "cert cert"
+        "date verify";
+      row-gap: 0.4rem;
+      padding: 1.25rem 0;
+    }
+    .row:hover,
+    .row:focus-within {
+      background: transparent;
+    }
+    .all {
+      padding: 0;
+    }
+  }
+</style>

@@ -17,6 +17,12 @@ The same section is also its own page at `/services/` (for sharing). Its share c
 lowest starting price per group from `site.ts`, so rerun `npm run cards` after changing prices.
 Each service row has its own quote links (email and WhatsApp, prefilled with "Quote: <service>"); there are no forms.
 
+## Certifications
+
+`~/certs` is built from `certs` in `site.ts` (security first). Each Verify link currently points
+to the Credly profile; swap in individual badge URLs where the `TODO` comments are. Certs also
+appear on the résumé, so rerun `npm run resume` after editing them.
+
 ## Write-ups
 
 Long-form write-ups live in `src/content/writeups/*.md` and build to `/writeups/<file-name>/`.

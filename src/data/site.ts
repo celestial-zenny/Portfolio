@@ -31,6 +31,23 @@ export interface Role {
   done?: boolean;
 }
 
+export interface Cert {
+  name: string;
+  issuer: string;
+  /** Shown as written, e.g. "Jan 2026". */
+  date: string;
+  /** Machine-readable date for <time>, e.g. "2026-01". */
+  datetime: string;
+  /** Security certs are listed first. */
+  security: boolean;
+  /** Individual badge or certificate URL. Omit while there's nothing to verify yet. */
+  verify?: string;
+  /** Replaces the Verify link, e.g. "Completed, certificate pending". */
+  status?: string;
+  /** Optional dim line under the name. */
+  modules?: string[];
+}
+
 export interface Service {
   name: string;
   summary: string;
@@ -185,6 +202,57 @@ export const site = {
     { role: "Technical writing, Web3 community", org: "Freelance" },
     { role: "Cybersecurity track", org: "3MTT Nigeria", term: "completed", done: true },
   ] satisfies Role[] as Role[],
+
+  // Certifications. Security first, then the rest (the component keeps that order).
+  credly: "https://www.credly.com/users/kelechi-azubuike.49247ec7/badges/credly",
+  certs: [
+    {
+      name: "Introduction to Cybersecurity",
+      issuer: "Cisco Networking Academy",
+      date: "Jan 2026",
+      datetime: "2026-01",
+      security: true,
+      // TODO: swap in the individual Credly badge URL.
+      verify: "https://www.credly.com/users/kelechi-azubuike.49247ec7/badges/credly",
+    },
+    {
+      name: "Cybersecurity track",
+      issuer: "3MTT Nigeria",
+      date: "2026",
+      datetime: "2026",
+      security: true,
+      // TODO: add `verify` with the certificate URL once it's issued, and remove `status`.
+      status: "Completed, certificate pending",
+    },
+    {
+      name: "Google AI Professional Certificate",
+      issuer: "Google via Coursera",
+      date: "Sep 2026",
+      datetime: "2026-09",
+      security: false,
+      // TODO: swap in the individual Credly badge URL.
+      verify: "https://www.credly.com/users/kelechi-azubuike.49247ec7/badges/credly",
+      modules: [
+        "AI Fundamentals",
+        "AI Essentials",
+        "Brainstorming and Planning",
+        "Writing and Communicating",
+        "Content Creation",
+        "Data Analysis",
+        "App Building",
+        "App Deployment",
+      ],
+    },
+    {
+      name: "Google Agile Essentials",
+      issuer: "Google via Coursera",
+      date: "Sep 2026",
+      datetime: "2026-09",
+      security: false,
+      // TODO: swap in the individual Credly badge URL.
+      verify: "https://www.credly.com/users/kelechi-azubuike.49247ec7/badges/credly",
+    },
+  ] satisfies Cert[] as Cert[],
 
   // Freelance services. Prices are starting points; the two rates are set separately.
   services: {

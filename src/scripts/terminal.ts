@@ -9,6 +9,7 @@ const SECTIONS = {
   projects: "projects",
   labs: "labs",
   services: "services",
+  certs: "certs",
   now: "now",
   contact: "contact",
 } as const;
@@ -19,6 +20,7 @@ const COMMANDS: Record<string, string> = {
   projects: "things I've built",
   labs: "security labs and write-ups",
   services: "freelance work and rates",
+  certs: "certifications",
   stack: "tools I use",
   now: "what I'm doing now",
   contact: "how to reach me",
@@ -34,7 +36,7 @@ const COMMANDS: Record<string, string> = {
 };
 
 const COMMAND_NAMES = [
-  "help", "whoami", "projects", "ls", "labs", "services", "stack", "now", "contact",
+  "help", "whoami", "projects", "ls", "labs", "services", "certs", "stack", "now", "contact",
   "writeups", "uses", "resume", "cat", "open", "clear", "sudo", "ctf", "submit",
   "man", "neofetch", "history", "curl", "wget", "exit", "rm",
   "unlock", "hint", "download",
@@ -351,6 +353,14 @@ export function initTerminal() {
         }
         print([`Quotes: ${site.email} or WhatsApp +${site.whatsapp}`]);
         goTo(SECTIONS.services);
+        break;
+      }
+
+      case "certs": {
+        const certs = [...site.certs].sort((a, b) => Number(b.security) - Number(a.security));
+        print(certs.map((c): Line => [`  ${pad(c.date, 10)}${c.name}`, "hi"]));
+        print([`All badges: ${site.credly}`]);
+        goTo(SECTIONS.certs);
         break;
       }
 

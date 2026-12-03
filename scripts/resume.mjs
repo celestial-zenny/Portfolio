@@ -30,7 +30,6 @@ const github = site.links.find((l) => l.label === "GitHub");
 const phone = site.links.find((l) => l.label === "WhatsApp");
 
 const current = site.now.filter((r) => !r.done);
-const completed = site.now.filter((r) => r.done);
 
 const projects = site.projects
   .map((p) => {
@@ -110,8 +109,13 @@ footer{margin-top:10px;padding-top:7px;border-top:1px solid var(--line);font-fam
     <h2>education</h2>
     <div class="edu">
       <p>Cybersecurity Science, 200 level<br><span class="sub">Federal University of Technology, Owerri (FUTO)</span></p>
-      ${completed.map((r) => `<p>${esc(r.role)}, ${esc(r.org)}<br><span class="sub">${esc(r.term ?? "completed")}</span></p>`).join("")}
+
     </div>
+    <h2>certifications</h2>
+    <ul>${[...site.certs]
+      .sort((a, b) => Number(b.security) - Number(a.security))
+      .map((c) => `<li class="role"><span>${esc(c.name)}</span><span class="org">${esc(c.issuer)} · ${esc(c.status ?? c.date)}</span></li>`)
+      .join("")}</ul>
     <h2>skills</h2>
     <dl class="skills">
       <dt>security</dt><dd>${esc(site.stack.security.join(", "))}</dd>
