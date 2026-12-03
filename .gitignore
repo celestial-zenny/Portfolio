@@ -7,3 +7,4 @@ node_modules/
 
 # Original photos keep their EXIF data; only the processed WebP is committed.
 photo/
+ctf-private/

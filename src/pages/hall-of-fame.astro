@@ -20,7 +20,8 @@ const solvers = site.hallOfFame;
     <h1 class="section-head"><span class="path" aria-hidden="true">~/</span>hall-of-fame</h1>
     <p class="lede">
       People who found all three pieces of the flag hidden on this site. To get on the list, type{" "}
-      <code>ctf</code> in the terminal on the <a href="/">homepage</a>.
+      <code>ctf</code> in the terminal on the <a href="/">homepage</a>. Finished it? Try
+      <code>ctf --hard</code>.
     </p>
 
     {
@@ -45,6 +46,7 @@ const solvers = site.hallOfFame;
                   s.handle
                 )}
               </span>
+              <span class={`tier tier-${s.tier ?? 1}`}>tier {s.tier ?? 1}</span>
               <time class="when" datetime={s.date}>{s.date}</time>
             </li>
           ))}
@@ -95,7 +97,7 @@ const solvers = site.hallOfFame;
   }
   .row {
     display: grid;
-    grid-template-columns: 3ch minmax(0, 1fr) auto;
+    grid-template-columns: 3ch minmax(0, 1fr) auto auto;
     gap: 1.5rem;
     align-items: baseline;
     padding: 1rem 0;
@@ -107,6 +109,13 @@ const solvers = site.hallOfFame;
   }
   .rank {
     color: var(--color-amber);
+  }
+  .tier {
+    font-size: 0.8125rem;
+    color: var(--color-dim);
+  }
+  .tier-2 {
+    color: var(--color-red);
   }
   .who {
     overflow-wrap: anywhere;

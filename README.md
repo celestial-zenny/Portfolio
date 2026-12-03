@@ -17,6 +17,11 @@ Code blocks are not syntax-highlighted on purpose: highlighters add inline style
 
 The feed at `/writeups/rss.xml` is built from the same files.
 
+Tier two (`ctf --hard`) is a chain of AES-256-GCM stages in `src/data/ctf2.json`; each stage's
+key comes from the previous answer, so only ciphertext is committed. Its answers and builder live
+in `ctf-private/`, which is git-ignored: keep a backup of that folder somewhere private. Rebuild
+the chain with `node ctf-private/build.mjs`.
+
 ## Uses and sitemap
 
 `/uses/` is built from `uses` in `site.ts`. The sitemap (`/sitemap-index.xml`) is generated on

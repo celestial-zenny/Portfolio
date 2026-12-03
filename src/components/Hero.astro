@@ -12,8 +12,8 @@ const quick = ["help", "projects", "labs", "now", "contact"];
   <div class="wrap hero-wrap">
     <div class="term" data-term>
       <div class="term-bar mono" aria-hidden="true">
-        <span>guest@kelechi: ~</span>
-        <span>tty1</span>
+        <span data-bar-user>guest@kelechi: ~</span>
+        <span data-bar-tty>tty1</span>
       </div>
 
       <div class="term-body mono" data-term-body>
@@ -53,7 +53,7 @@ const quick = ["help", "projects", "labs", "now", "contact"];
         <div class="log" data-log role="log" aria-live="polite" aria-label="Terminal output"></div>
 
         <div class="prompt" data-prompt>
-          <label for="cmd" class="ps1">guest@kelechi:~$<span class="sr-only"> Type a command</span></label>
+          <label for="cmd" class="ps1"><span data-ps1>guest@kelechi:~$</span><span class="sr-only"> Type a command</span></label>
           <input
             id="cmd"
             class="cmd"
@@ -115,6 +115,36 @@ const quick = ["help", "projects", "labs", "now", "contact"];
   .term {
     background: var(--color-panel);
     border: 1px solid var(--color-line);
+    transition:
+      border-color 400ms var(--ease-out),
+      box-shadow 400ms var(--ease-out);
+  }
+
+  /* Tier two of the CTF: the session turns into a red "vault" shell. */
+  .term[data-tier="2"] {
+    border-color: rgb(255 107 94 / 0.55);
+    box-shadow:
+      0 0 0 1px rgb(255 107 94 / 0.12),
+      0 0 48px rgb(255 107 94 / 0.08);
+  }
+  .term[data-tier="2"] .term-bar {
+    color: var(--color-red);
+    border-bottom-color: rgb(255 107 94 / 0.35);
+  }
+  .term[data-tier="2"] :global(.ps1) {
+    color: var(--color-red);
+  }
+  .term[data-tier="2"] .cmd {
+    caret-color: var(--color-red);
+  }
+  .term[data-tier="2"] .cmd:focus {
+    border-bottom-color: var(--color-red);
+  }
+  .log :global(.stage-title) {
+    margin-top: 0.75rem;
+    color: var(--color-red);
+    font-weight: 500;
+    letter-spacing: 0.04em;
   }
 
   .term-bar {

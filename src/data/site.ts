@@ -45,6 +45,8 @@ export interface Solver {
   /** ISO date they solved it, e.g. "2026-12-03". */
   date: string;
   link?: string;
+  /** 2 for people who also cleared the encrypted vault (ctf --hard). Defaults to 1. */
+  tier?: 1 | 2;
 }
 
 export const site = {
@@ -219,7 +221,7 @@ export const site = {
   ] satisfies UsesGroup[] as UsesGroup[],
 
   // People who solved the terminal CTF, newest first. Add them by hand after they email the flag.
-  // `link` is optional and should be a profile they asked you to use.
+  // `link` is optional and should be a profile they asked you to use. Set `tier: 2` for vault solvers.
   hallOfFame: [] as Solver[],
 
   footerNote: "No cookies, no trackers. This site collects nothing.",

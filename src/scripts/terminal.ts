@@ -1,5 +1,6 @@
 import { gsap } from "gsap";
 import { site, type Project } from "@/data/site";
+import { unlock, scramble, download, kdfLabel, type Stage } from "./ctf2";
 
 type Tone = "out" | "hi" | "amber" | "err";
 type Line = string | [string, Tone];
@@ -33,6 +34,7 @@ const COMMAND_NAMES = [
   "help", "whoami", "projects", "ls", "labs", "stack", "now", "contact",
   "writeups", "uses", "cat", "open", "clear", "sudo", "ctf", "submit",
   "man", "neofetch", "history", "curl", "wget", "exit", "rm",
+  "unlock", "hint", "download",
 ];
 
 // Shown before this session's own commands, so `history` never starts empty.
@@ -80,6 +82,13 @@ export function initTerminal() {
   const prompt = root.querySelector<HTMLElement>("[data-prompt]")!;
   const quick = root.querySelector<HTMLElement>("[data-quick]")!;
 
+  const barUser = root.querySelector<HTMLElement>("[data-bar-user]");
+  const barTty = root.querySelector<HTMLElement>("[data-bar-tty]");
+  const ps1Label = root.querySelector<HTMLElement>("[data-ps1]");
+  let ps1 = "guest@kelechi:~$";
+  // Tier-two progress lives in memory only: nothing is stored or sent.
+  let vault: Stage | null = null;
+
   const history: string[] = [];
   let historyIndex = 0;
 
@@ -115,10 +124,10 @@ export function initTerminal() {
   function echo(raw: string) {
     const p = document.createElement("p");
     p.className = "in";
-    const ps1 = document.createElement("span");
-    ps1.className = "ps1";
-    ps1.textContent = "guest@kelechi:~$ ";
-    p.append(ps1, document.createTextNode(raw));
+    const span = document.createElement("span");
+    span.className = "ps1";
+    span.textContent = `${ps1} `;
+    p.append(span, document.createTextNode(raw));
     log.appendChild(p);
   }
 
@@ -128,6 +137,44 @@ export function initTerminal() {
     const heading = section.querySelector<HTMLElement>("h2");
     section.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
     heading?.focus({ preventScroll: true });
+  }
+
+  // ---------- ctf tier two ----------
+
+  function enterVault() {
+    if (root!.dataset.tier === "2") return;
+    root!.dataset.tier = "2";
+    ps1 = "operator@kelechi:/vault#";
+    if (ps1Label) ps1Label.textContent = ps1;
+    if (barUser) barUser.textContent = "operator@kelechi: /vault";
+    if (barTty) barTty.textContent = "tty2";
+  }
+
+  function showStage(stage: Stage, fresh: boolean) {
+    vault = stage;
+    enterVault();
+    const title = document.createElement("p");
+    title.className = "stage-title";
+    log.appendChild(title);
+    scramble(title, stage.title, reducedMotion() || !fresh);
+    print(stage.lines);
+    if (stage.stage === 1 && fresh) print(["hint for a nudge. Progress isn't saved; to resume, unlock your last answer."]);
+    if (stage.stage === 4) print([["Solvers so far: /hall-of-fame/", "out"]]);
+  }
+
+  async function tryUnlock(answer: string) {
+    print([[`deriving key: ${kdfLabel} ...`, "out"]]);
+    input.disabled = true;
+    try {
+      const stage = await unlock(answer);
+      if (stage) showStage(stage, true);
+      else print([["unlock: GCM tag mismatch. Wrong key.", "err"]]);
+    } catch {
+      print([["unlock needs a secure (https) connection.", "err"]]);
+    } finally {
+      input.disabled = false;
+      input.focus();
+    }
   }
 
   const pad = (s: string, n: number) => s + " ".repeat(Math.max(1, n - s.length));
@@ -214,7 +261,22 @@ export function initTerminal() {
         window.location.assign("/writeups/");
         break;
 
+      case "ctf2":
       case "ctf":
+        if (command === "ctf2" || args.includes("--hard")) {
+          if (vault) {
+            showStage(vault, false);
+            break;
+          }
+          print([
+            ["TIER 2 · the vault", "amber"],
+            "Three stages. Each one ships as AES-256-GCM ciphertext in this page,",
+            "and the key to each is the answer to the one before it.",
+            "Reading the source won't help. You'll need real tools.",
+            ["Stage 1 opens with the tier-one flag: unlock kelechi{...}", "hi"],
+          ]);
+          break;
+        }
         print([
           ["There's a flag hidden on this site.", "amber"],
           "It comes in three pieces: kelechi{1 + 2 + 3}",
@@ -222,6 +284,7 @@ export function initTerminal() {
           "Submit it with: submit <flag>",
           "Nothing you do here is logged or sent anywhere.",
           "Solvers so far: /hall-of-fame/",
+          "Already solved it? Tier two: ctf --hard",
         ]);
         break;
 
@@ -238,6 +301,7 @@ export function initTerminal() {
               ["Flag accepted. All three pieces.", "amber"],
               `Email the flag and the handle you want listed to ${site.email}`,
               "(subject: ctf) and I'll add you to /hall-of-fame/.",
+              ["Want more? Tier two is open: ctf --hard", "hi"],
             ]);
           else print([["Wrong flag.", "err"], "Check the format: kelechi{...}"]);
         });
@@ -390,6 +454,30 @@ export function initTerminal() {
 
       case "rm":
         print([["rm: cannot remove: Permission denied. Nice try.", "err"]]);
+        break;
+
+      case "unlock": {
+        const answer = args.join(" ");
+        if (!answer) {
+          print([["usage: unlock <answer>", "err"]]);
+          break;
+        }
+        void tryUnlock(answer);
+        break;
+      }
+
+      case "hint":
+        if (!vault) print(["Tier one has no hints. Read everything, including what the server sends back."]);
+        else print(vault.hint.map((h): Line => [h, "out"]));
+        break;
+
+      case "download":
+        if (!vault?.file) {
+          print([["download: nothing to download here.", "err"]]);
+          break;
+        }
+        download(vault.file);
+        print([`saved ${vault.file.name} (decrypted in your browser, never uploaded)`]);
         break;
 
       case "sudo":
