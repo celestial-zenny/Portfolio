@@ -39,7 +39,7 @@ const certs = [...site.certs].sort((a, b) => Number(b.security) - Number(a.secur
               <p class="verify">
                 {c.verify ? (
                   <a href={c.verify} rel="noopener noreferrer" target="_blank">
-                    Verify<span class="sr-only"> {c.name} on Credly (opens in a new tab)</span>
+                    Verify<span class="sr-only"> {c.name} on {c.verifyOn ?? "Credly"} (opens in a new tab)</span>
                   </a>
                 ) : (
                   <span class="status">{c.status ?? "—"}</span>

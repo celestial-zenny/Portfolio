@@ -44,6 +44,8 @@ export interface Cert {
   verify?: string;
   /** Replaces the Verify link, e.g. "Completed, certificate pending". */
   status?: string;
+  /** Where the Verify link goes, for screen readers. Defaults to "Credly". */
+  verifyOn?: string;
   /** Optional dim line under the name. */
   modules?: string[];
 }
@@ -200,7 +202,7 @@ export const site = {
     { role: "Lead", org: "Zero Day Club" },
     { role: "Cybersecurity Fellow", org: "BoyCode Africa" },
     { role: "Technical writing, Web3 community", org: "Freelance" },
-    { role: "Cybersecurity track", org: "3MTT Nigeria", term: "completed", done: true },
+    { role: "Cybersecurity track", org: "3MTT Nigeria", term: "Completed, Sep 2026", done: true },
   ] satisfies Role[] as Role[],
 
   // Certifications. Security first, then the rest (the component keeps that order).
@@ -217,12 +219,12 @@ export const site = {
     },
     {
       name: "Cybersecurity track",
-      issuer: "3MTT Nigeria",
-      date: "2026",
-      datetime: "2026",
+      issuer: "3MTT Nigeria (Federal Ministry of Communications, Innovation and Digital Economy)",
+      date: "Sep 2026",
+      datetime: "2026-09",
       security: true,
-      // TODO: add `verify` with the certificate URL once it's issued, and remove `status`.
-      status: "Completed, certificate pending",
+      verify: "https://app.3mtt.training/verify?id=FE/25/5440416638",
+      verifyOn: "3MTT",
     },
     {
       name: "Google AI Professional Certificate",
