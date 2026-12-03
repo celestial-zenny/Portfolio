@@ -79,7 +79,7 @@ This crops it from the mid-chest up, strips all metadata and writes
 
 ## Share image
 
-`public/og.png` is rendered from the built hero (needs Playwright with Chromium):
+`public/og.png` is rendered from the built hero, with the lowest naira price of each service group from `site.services` in place of the bio (needs Playwright with Chromium). Rerun it after changing the hero or any price:
 
 ```bash
 npm run build && npm run og && npm run build
