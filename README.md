@@ -85,6 +85,15 @@ Each write-up and subpage has its own card in `public/og/`. After adding or rena
 npm run cards
 ```
 
+## Résumé
+
+`public/resume.pdf` is a one-page A4 CV built from `site.ts`. Rebuild it after changing projects,
+roles or skills (the script fails if it spills onto a second page):
+
+```bash
+npm run resume
+```
+
 ## Terminal
 
 The hero accepts `help`, `whoami`, `projects`, `labs`, `stack`, `now`, `contact`,

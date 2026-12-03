@@ -23,6 +23,7 @@ const COMMANDS: Record<string, string> = {
   now: "what I'm doing now",
   contact: "how to reach me",
   writeups: "how I built things",
+  resume: "my CV (PDF)",
   uses: "my setup",
   "man kelechi": "the manual",
   neofetch: "system info",
@@ -34,7 +35,7 @@ const COMMANDS: Record<string, string> = {
 
 const COMMAND_NAMES = [
   "help", "whoami", "projects", "ls", "labs", "services", "stack", "now", "contact",
-  "writeups", "uses", "cat", "open", "clear", "sudo", "ctf", "submit",
+  "writeups", "uses", "resume", "cat", "open", "clear", "sudo", "ctf", "submit",
   "man", "neofetch", "history", "curl", "wget", "exit", "rm",
   "unlock", "hint", "download",
 ];
@@ -179,6 +180,18 @@ export function initTerminal() {
     }
   }
 
+  // window.open returns null when "noopener" is passed, so cut the opener by hand instead.
+  function openTab(url: string) {
+    const tab = window.open(url, "_blank");
+    if (tab) tab.opener = null;
+    return tab;
+  }
+
+  function openResume() {
+    const opened = openTab("/resume.pdf");
+    print([opened === null ? "Pop-up blocked. Download it from /resume.pdf" : "opening resume.pdf (1 page) ..."]);
+  }
+
   const pad = (s: string, n: number) => s + " ".repeat(Math.max(1, n - s.length));
 
   function findProject(name: string): Project | undefined {
@@ -221,6 +234,7 @@ export function initTerminal() {
         const all = command === "ls" && args.some((a) => /^-\w*a/.test(a));
         if (all) print([[`  .  ..  ${HIDDEN_FILE}`, "hi"]]);
         print(site.projects.map((p): Line => [`  [${pad(p.type + "]", 6)}${p.name}`, "hi"]));
+        print([["  [pdf]  resume.pdf", "amber"]]);
         print(["Run cat <name> for details, or open <name> to visit one."]);
         if (!all) goTo(SECTIONS.projects);
         break;
@@ -230,6 +244,10 @@ export function initTerminal() {
         const name = args[0];
         if (!name) {
           print([["usage: cat <name>", "err"]]);
+          break;
+        }
+        if (name.toLowerCase() === "resume.pdf") {
+          openResume();
           break;
         }
         if (name === HIDDEN_FILE) {
@@ -252,6 +270,10 @@ export function initTerminal() {
         ]);
         break;
       }
+
+      case "resume":
+        openResume();
+        break;
 
       case "uses":
         print(["opening /uses/ ..."]);
@@ -368,7 +390,7 @@ export function initTerminal() {
           goTo(SECTIONS.projects);
           break;
         }
-        const opened = window.open(url, "_blank", "noopener,noreferrer");
+        const opened = openTab(url);
         print([opened === null ? `Pop-up blocked. ${url}` : `opening ${url}`]);
         break;
       }
@@ -412,7 +434,7 @@ export function initTerminal() {
           ...site.now.slice(0, 3).map((r) => `${i}${r.role}, ${r.org}`),
           "",
           h("SEE ALSO"),
-          `${i}projects(1), labs(1), writeups(1), uses(1), contact(1)`,
+          `${i}projects(1), services(1), writeups(1), resume(1), contact(1)`,
           "",
           h("BUGS"),
           `${i}Will ask why your login endpoint returns 200 on a wrong password.`,
@@ -519,7 +541,9 @@ export function initTerminal() {
       input.value = "man kelechi";
     } else if (["open", "cat"].includes(parts[0].toLowerCase())) {
       const partial = (parts[1] ?? "").toLowerCase();
-      const matches = site.projects.map((p) => p.name).filter((n) => n.startsWith(partial));
+      const names = site.projects.map((p) => p.name);
+      if (parts[0].toLowerCase() === "cat") names.push("resume.pdf");
+      const matches = names.filter((n) => n.startsWith(partial));
       if (matches.length === 1) input.value = `${parts[0].toLowerCase()} ${matches[0]}`;
       else if (matches.length > 1) print([matches.join("  ")]);
     }

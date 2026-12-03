@@ -10,7 +10,8 @@
     "astro": "astro",
     "photo": "node scripts/process-photo.mjs",
     "og": "node scripts/og-image.mjs",
-    "cards": "node scripts/share-cards.mjs"
+    "cards": "node scripts/share-cards.mjs",
+    "resume": "node scripts/resume.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",

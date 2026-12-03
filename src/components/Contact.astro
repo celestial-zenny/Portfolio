@@ -25,10 +25,36 @@ const [user, domain] = site.email.split("@");
         ))
       }
     </ul>
+
+    <p class="cv mono">
+      <span class="label">cv</span>
+      <a href="/resume.pdf" target="_blank" rel="noopener">resume.pdf<span class="sr-only"> (PDF, one page, opens in a new tab)</span></a>
+    </p>
   </div>
 </section>
 
 <style>
+  .cv {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+    margin: clamp(1.5rem, 4vw, 2rem) 0 0;
+    font-size: 0.875rem;
+  }
+  .cv .label {
+    color: var(--color-dim);
+  }
+  .cv a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-cyan);
+    text-decoration-color: rgb(111 211 200 / 0.4);
+  }
+  .cv a:hover {
+    color: var(--color-amber);
+  }
+
   .mail {
     display: inline-block;
     max-width: 100%;
