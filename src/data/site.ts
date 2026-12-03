@@ -166,6 +166,7 @@ export const site = {
 
   email: "kelechiazubuike2008@gmail.com",
   links: [
+    { label: "WhatsApp", handle: "+234 916 904 4351", url: "https://wa.me/2349169044351" },
     { label: "GitHub", handle: "celestial-zenny", url: "https://github.com/celestial-zenny" },
     { label: "Substack", handle: "@reaperofdummies", url: "https://substack.com/@reaperofdummies" },
     { label: "Medium", handle: "@celestialzenny", url: "https://medium.com/@celestialzenny" },
