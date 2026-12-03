@@ -13,7 +13,7 @@ Open `TODO` comments in it mark details still to confirm.
 The `~/services` section is built from `services` in `site.ts`: four groups, each service with a
 summary, what's included, delivery time and two separate starting rates (`ngn` for Nigeria, `usd`
 for international). The Nigeria / International toggle runs in the browser and stores nothing.
-Quote links are plain `mailto:` and WhatsApp links; there are no forms.
+Each service row has its own quote links (email and WhatsApp, prefilled with "Quote: <service>"); there are no forms.
 
 ## Write-ups
 

@@ -4,8 +4,8 @@ import { site } from "@/data/site";
 const { groups, notes } = site.services;
 const money = (n: number) => n.toLocaleString("en-US");
 const slug = (s: string) => s.toLowerCase().replace(/\W+/g, "-");
-const quote = (group: string) => {
-  const text = `Quote: ${group}`;
+const quote = (service: string) => {
+  const text = `Quote: ${service}`;
   return {
     mail: `mailto:${site.email}?subject=${encodeURIComponent(text)}`,
     whatsapp: `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`,
@@ -31,7 +31,6 @@ const quote = (group: string) => {
 
     {
       groups.map((g) => {
-        const q = quote(g.name);
         return (
           <div class="group" aria-labelledby={`svc-${slug(g.name)}`}>
             <h3 class="group-name mono" id={`svc-${slug(g.name)}`}>
@@ -39,7 +38,9 @@ const quote = (group: string) => {
               {g.name.toLowerCase()}
             </h3>
             <ul role="list" class="rows">
-              {g.items.map((s) => (
+              {g.items.map((s) => {
+                const q = quote(s.name);
+                return (
                 <li class="row">
                   <h4 class="name mono">{s.name}</h4>
                   <div class="body">
@@ -63,18 +64,19 @@ const quote = (group: string) => {
                       {s.unit && <span class="unit"> {s.unit}</span>}
                     </span>
                   </p>
+                  <p class="quote mono">
+                    <span class="label" aria-hidden="true">quote</span>
+                    <a href={q.mail}>
+                      email<span class="sr-only"> for a quote on {s.name}</span>
+                    </a>
+                    <a href={q.whatsapp} rel="noopener noreferrer" target="_blank">
+                      whatsapp<span class="sr-only"> for a quote on {s.name} (opens in a new tab)</span>
+                    </a>
+                  </p>
                 </li>
-              ))}
+                );
+              })}
             </ul>
-            <p class="quote mono">
-              <span class="label">get a quote</span>
-              <a href={q.mail}>
-                email<span class="sr-only"> for a quote on {g.name} work</span>
-              </a>
-              <a href={q.whatsapp} rel="noopener noreferrer" target="_blank">
-                whatsapp<span class="sr-only"> for a quote on {g.name} work (opens in a new tab)</span>
-              </a>
-            </p>
           </div>
         );
       })
@@ -176,6 +178,11 @@ const quote = (group: string) => {
   .row {
     display: grid;
     grid-template-columns: 15rem minmax(0, 1fr) 7.5rem 13rem;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "name body time price"
+      "name body . quote";
+    row-gap: 0.35rem;
     column-gap: 1.5rem;
     align-items: baseline;
     padding: 1.1rem 0.75rem;
@@ -227,14 +234,20 @@ const quote = (group: string) => {
     font-weight: 400;
   }
 
+  .name { grid-area: name; }
+  .body { grid-area: body; }
+  .time { grid-area: time; }
+  .price { grid-area: price; }
+  .quote { grid-area: quote; }
+
   .quote {
     display: flex;
     flex-wrap: wrap;
+    justify-content: flex-end;
     align-items: baseline;
-    gap: 0 1.25rem;
-    margin: 0.5rem 0 0;
-    padding: 0 0.75rem;
-    font-size: 0.875rem;
+    align-self: start;
+    gap: 0 1rem;
+    font-size: 0.8125rem;
   }
   .quote .label {
     color: var(--color-dim);
@@ -243,6 +256,7 @@ const quote = (group: string) => {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
+    margin-block: -0.7rem;
     color: var(--color-cyan);
     text-decoration-color: rgb(111 211 200 / 0.4);
   }
@@ -270,16 +284,14 @@ const quote = (group: string) => {
   @media (max-width: 68rem) {
     .row {
       grid-template-columns: 12rem minmax(0, 1fr) 13rem;
-      grid-template-rows: auto 1fr;
+      grid-template-rows: auto auto 1fr;
       grid-template-areas:
         "name body price"
-        "name body time";
+        "name body time"
+        "name body quote";
       row-gap: 0.25rem;
     }
-    .name { grid-area: name; }
-    .body { grid-area: body; }
-    .price { grid-area: price; }
-    .time { grid-area: time; text-align: right; align-self: start; }
+    .time { text-align: right; align-self: start; }
   }
 
   @media (max-width: 47.99rem) {
@@ -289,7 +301,8 @@ const quote = (group: string) => {
       grid-template-areas:
         "name name"
         "body body"
-        "price time";
+        "price time"
+        "quote quote";
       row-gap: 0.5rem;
       padding: 1.25rem 0;
     }
@@ -300,7 +313,8 @@ const quote = (group: string) => {
       text-align: left;
     }
     .quote {
-      padding: 0;
+      justify-content: flex-start;
+      margin-top: 0.25rem;
     }
   }
 </style>
