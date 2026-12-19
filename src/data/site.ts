@@ -14,6 +14,8 @@ export interface Project {
   visit?: string;
   /** id of a write-up in src/content/writeups */
   writeup?: string;
+  /** Set false to leave a project off the one-page résumé (it still shows on the site). */
+  resume?: boolean;
 }
 
 export interface Lab {
@@ -117,7 +119,7 @@ export const site = {
   // Printed by the terminal's `stack` command.
   stack: {
     security: ["Wazuh", "Cowrie", "Wireshark", "Nmap", "Gobuster", "Burp Suite", "Metasploit", "Parrot OS"],
-    build: ["Python", "FastAPI", "TypeScript", "Next.js", "Supabase", "Rust", "Anchor", "Solana"],
+    build: ["Python", "FastAPI", "TypeScript", "Next.js", "React Native", "Three.js", "Supabase", "Rust", "Anchor", "Solana"],
   },
 
   projects: [
@@ -139,6 +141,21 @@ export const site = {
       source: "https://github.com/celestial-zenny/lodgelock",
     },
     {
+      name: "anatomylab",
+      type: "app",
+      summary: "Offline anatomy study app I built free for a friend in medical school, with a nerve lesion simulator and a 3D atlas.",
+      stack: ["JavaScript", "Three.js", "Capacitor"],
+      status: "Android APK",
+      source: "https://github.com/celestial-zenny/anatomylab-3d-viewer",
+    },
+    {
+      name: "qwikhelp",
+      type: "app",
+      summary: "Team Cobuild's mobile app for the OPay Scholars Innovation Challenge. Full Android build, tested by 30 users in a controlled pilot. I pitched it.",
+      stack: ["React Native", "Expo"],
+      status: "OPay Scholars top 10",
+    },
+    {
       name: "certchain",
       type: "web3",
       summary: "Academic credentials issued and verified on Solana. I was product lead for team TrustMint.",
@@ -148,6 +165,7 @@ export const site = {
     },
     {
       name: "zentry",
+      resume: false,
       type: "sec",
       summary: "Maps who can freeze, seize, mint or block sells behind a Solana token.",
       stack: ["Python", "FastAPI", "Helius RPC"],
@@ -156,7 +174,17 @@ export const site = {
       writeup: "zentry",
     },
     {
+      name: "vcf-drop",
+      resume: false,
+      type: "app",
+      summary: "Timed contact collection links: share one on WhatsApp, collect numbers, download a single .vcf from a private admin panel.",
+      stack: ["TypeScript", "React", "Express"],
+      status: "built",
+      source: "https://github.com/celestial-zenny/futureforce-vcf",
+    },
+    {
       name: "ajebo-fitness",
+      resume: false,
       type: "app",
       summary: "Fitness web app.",
       stack: ["Next.js"],
@@ -165,6 +193,7 @@ export const site = {
     },
     {
       name: "fba-website",
+      resume: false,
       type: "app",
       summary: "Website for the FUTO Bar Association.",
       stack: ["HTML", "CSS", "JavaScript"],
@@ -190,8 +219,8 @@ export const site = {
       detail: "21 Wireshark exercises across DNS, TCP, HTTP and TLS, captured and read on Parrot OS.",
     },
     {
-      title: "Pentesting practice",
-      detail: "Recon to exploitation with Nmap, Gobuster, Burp Suite and Metasploit.",
+      title: "Web application pentests",
+      detail: "Two authorised tests on live web apps, each with a formal report. Lab work with Nmap, Gobuster, Burp Suite and Metasploit.",
     },
   ] satisfies Lab[] as Lab[],
   labsWriteups: "https://github.com/celestial-zenny/BOYCODE_AFRICA",
@@ -200,8 +229,8 @@ export const site = {
     { role: "Community & PR Manager", org: "IDC-FUTO", term: "2026/27" },
     { role: "Research Lead", org: "FUTO Web3" },
     { role: "Lead", org: "Zero Day Club" },
-    { role: "Cybersecurity Fellow", org: "BoyCode Africa" },
-    { role: "Technical writing, Web3 community", org: "Freelance" },
+    { role: "Websites, technical writing, Web3 community", org: "Freelance" },
+    { role: "Cybersecurity Fellow", org: "BoyCode Africa", term: "Completed, Dec 2026", done: true },
     { role: "Cybersecurity track", org: "3MTT Nigeria", term: "Completed, Sep 2026", done: true },
   ] satisfies Role[] as Role[],
 
@@ -410,6 +439,7 @@ export const site = {
       items: [
         { name: "Python + FastAPI", note: "Karnak and Zentry." },
         { name: "TypeScript + Next.js", note: "Product work like LodgeLock." },
+        { name: "Three.js + Capacitor", note: "AnatomyLab's 3D atlas, packaged as an Android app." },
         { name: "Supabase", note: "Auth and Postgres without running a server." },
         { name: "Rust + Anchor", note: "Solana programs, like CertChain." },
       ],

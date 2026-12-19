@@ -32,6 +32,7 @@ const phone = site.links.find((l) => l.label === "WhatsApp");
 const current = site.now.filter((r) => !r.done);
 
 const projects = site.projects
+  .filter((p) => p.resume !== false)
   .map((p) => {
     const link = p.visit ?? p.source;
     return `<li class="item">
