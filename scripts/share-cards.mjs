@@ -55,7 +55,7 @@ cards.push({
   tag: "services",
   title: "Websites, security reviews and writing",
   foot: "Nigeria and international rates",
-  rows: site.services.groups.map((g) => [g.name.toLowerCase(), `from ${ngn(Math.min(...g.items.map((i) => i.ngn)))}`]),
+  rows: site.services.groups.map((g) => [g.name.toLowerCase(), `from ${ngn(Math.min(...(g.items.some((i) => i.unit !== "per month") ? g.items.filter((i) => i.unit !== "per month") : g.items).map((i) => i.ngn)))}`]),
 });
 cards.push(
   { out: "writeups.png", path: "~/writeups", tag: "index", title: "How I built things, and what broke along the way", foot: "Write-ups" },

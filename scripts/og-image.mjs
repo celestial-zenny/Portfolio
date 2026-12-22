@@ -18,7 +18,7 @@ const dist = join(root, "dist");
 const { site } = await import(pathToFileURL(join(root, "src", "data", "site.ts")).href);
 const rows = site.services.groups.map((g) => [
   g.name.toLowerCase(),
-  `from ₦${Math.min(...g.items.map((i) => i.ngn)).toLocaleString("en-US")}`,
+  `from ₦${Math.min(...(g.items.some((i) => i.unit !== "per month") ? g.items.filter((i) => i.unit !== "per month") : g.items).map((i) => i.ngn)).toLocaleString("en-US")}`,
 ]);
 const types = {
   ".html": "text/html",
